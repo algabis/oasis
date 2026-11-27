@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3072 512" width="3072" height="512">
+  <!-- Sheet: family (6x1, 3072x512) | Waist-up Saudi family figures -->
+  <defs>
+    <pattern id="shemagh_check_fam" patternUnits="userSpaceOnUse" width="28" height="28">
+      <rect width="28" height="28" fill="#FFFFFF"/>
+      <rect x="0" y="0" width="14" height="14" fill="#E63946"/>
+      <rect x="14" y="14" width="14" height="14" fill="#E63946"/>
+    </pattern>
+  </defs>
+
+  <!-- 1. baba (white thobe, white ghutra, black agal, black beard) (col 0, row 0) -->
+  <g id="baba" transform="translate(0, 0)" stroke="#3B2A20" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 116 500 C 116 322, 396 322, 396 500 Z" fill="#FFFFFF"/>
+    <path d="M 256 372 L 256 470" fill="none"/>
+    <rect x="222" y="282" width="68" height="90" rx="24" fill="#E8C48A"/>
+    <path d="M 160 214 C 150 90, 362 90, 352 214 L 384 420 C 352 436, 320 424, 310 396 L 300 300 L 212 300 L 202 396 C 192 424, 160 436, 128 420 Z" fill="#FFFFFF"/>
+    <circle cx="256" cy="222" r="80" fill="#E8C48A"/>
+    <path d="M 186 238 C 186 330, 326 330, 326 238 C 314 270, 292 284, 256 286 C 220 284, 198 270, 186 238 Z" fill="#222222"/>
+    <path d="M 226 258 Q 256 244, 286 258 Q 256 268, 226 258 Z" fill="#222222"/>
+    <path d="M 168 206 C 176 120, 336 120, 344 206 C 300 176, 212 176, 168 206 Z" fill="#FFFFFF"/>
+    <path d="M 172 150 Q 256 116, 340 150" fill="none" stroke="#222222" stroke-width="18"/>
+    <path d="M 170 168 Q 256 136, 342 168" fill="none" stroke="#222222" stroke-width="18"/>
+    <circle cx="224" cy="222" r="14" fill="#FFFFFF"/>
+    <circle cx="222" cy="222" r="8" fill="#222222" stroke="none"/>
+    <circle cx="219" cy="218" r="3" fill="#FFFFFF" stroke="none"/>
+    <circle cx="288" cy="222" r="14" fill="#FFFFFF"/>
+    <circle cx="286" cy="222" r="8" fill="#222222" stroke="none"/>
+    <circle cx="283" cy="218" r="3" fill="#FFFFFF" stroke="none"/>
+    <path d="M 236 272 Q 256 286, 276 272" fill="none"/>
+  </g>
+
+  <!-- 2. mama (black abaya, black sheila framing the face) (col 1, row 0) -->
+  <g id="mama" transform="translate(512, 0)" stroke="#3B2A20" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 116 500 C 116 322, 396 322, 396 500 Z" fill="#222222"/>
+    <path d="M 256 112 C 136 112, 140 260, 160 340 C 176 392, 336 392, 352 340 C 372 260, 376 112, 256 112 Z" fill="#222222"/>
+    <ellipse cx="256" cy="230" rx="70" ry="80" fill="#E8C48A"/>
+    <circle cx="224" cy="220" r="14" fill="#FFFFFF"/>
+    <circle cx="222" cy="220" r="8" fill="#222222" stroke="none"/>
+    <circle cx="219" cy="216" r="3" fill="#FFFFFF" stroke="none"/>
+    <circle cx="288" cy="220" r="14" fill="#FFFFFF"/>
+    <circle cx="286" cy="220" r="8" fill="#222222" stroke="none"/>
+    <circle cx="283" cy="216" r="3" fill="#FFFFFF" stroke="none"/>
+    <ellipse cx="206" cy="252" rx="14" ry="9" fill="#FF6FB5" opacity="0.5" stroke="none"/>
+    <ellipse cx="306" cy="252" rx="14" ry="9" fill="#FF6FB5" opacity="0.5" stroke="none"/>
+    <path d="M 234 264 Q 256 282, 278 264" fill="none"/>
+  </g>
+
+  <!-- 3. brother (small boy, white thobe) (col 2, row 0) -->
+  <g id="brother" transform="translate(1024, 0)" stroke="#3B2A20" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 150 500 C 150 332, 362 332, 362 500 Z" fill="#FFFFFF"/>
+    <path d="M 256 372 L 256 460" fill="none"/>
+    <circle cx="256" cy="404" r="4" fill="#3B2A20" stroke="none"/>
+    <rect x="224" y="300" width="64" height="80" rx="22" fill="#E8C48A"/>
+    <path d="M 150 500 C 150 332, 362 332, 362 500" fill="none"/>
+    <circle cx="256" cy="252" r="82" fill="#E8C48A"/>
+    <path d="M 174 236 C 176 158, 336 158, 338 236 C 306 206, 206 206, 174 236 Z" fill="#222222"/>
+    <circle cx="224" cy="254" r="14" fill="#FFFFFF"/>
+    <circle cx="222" cy="254" r="8" fill="#222222" stroke="none"/>
+    <circle cx="219" cy="250" r="3" fill="#FFFFFF" stroke="none"/>
+    <circle cx="288" cy="254" r="14" fill="#FFFFFF"/>
+    <circle cx="286" cy="254" r="8" fill="#222222" stroke="none"/>
+    <circle cx="283" cy="250" r="3" fill="#FFFFFF" stroke="none"/>
+    <path d="M 236 290 Q 256 308, 276 290" fill="none"/>
+  </g>
+
+  <!-- 4. sister (small girl, pink daraa) (col 3, row 0) -->
+  <g id="sister" transform="translate(1536, 0)" stroke="#3B2A20" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 150 500 C 150 332, 362 332, 362 500 Z" fill="#FF6FB5"/>
+    <path d="M 214 364 L 298 364 L 288 400 L 224 400 Z" fill="#FFD60A"/>
+    <rect x="224" y="300" width="64" height="80" rx="22" fill="#E8C48A"/>
+    <path d="M 150 500 C 150 332, 362 332, 362 500" fill="none"/>
+    <circle cx="170" cy="216" r="30" fill="#222222"/>
+    <circle cx="342" cy="216" r="30" fill="#222222"/>
+    <circle cx="256" cy="252" r="82" fill="#E8C48A"/>
+    <path d="M 174 236 C 176 158, 336 158, 338 236 C 306 206, 206 206, 174 236 Z" fill="#222222"/>
+    <circle cx="224" cy="254" r="14" fill="#FFFFFF"/>
+    <circle cx="222" cy="254" r="8" fill="#222222" stroke="none"/>
+    <circle cx="219" cy="250" r="3" fill="#FFFFFF" stroke="none"/>
+    <circle cx="288" cy="254" r="14" fill="#FFFFFF"/>
+    <circle cx="286" cy="254" r="8" fill="#222222" stroke="none"/>
+    <circle cx="283" cy="250" r="3" fill="#FFFFFF" stroke="none"/>
+    <path d="M 236 290 Q 256 308, 276 290" fill="none"/>
+  </g>
+
+  <!-- 5. grandpa (red-white shemagh, black agal, white beard) (col 4, row 0) -->
+  <g id="grandpa" transform="translate(2048, 0)" stroke="#3B2A20" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 116 500 C 116 322, 396 322, 396 500 Z" fill="#FFFFFF"/>
+    <path d="M 256 372 L 256 470" fill="none"/>
+    <rect x="222" y="282" width="68" height="90" rx="24" fill="#E8C48A"/>
+    <path d="M 160 214 C 150 90, 362 90, 352 214 L 384 420 C 352 436, 320 424, 310 396 L 300 300 L 212 300 L 202 396 C 192 424, 160 436, 128 420 Z" fill="url(#shemagh_check_fam)"/>
+    <circle cx="256" cy="222" r="80" fill="#E8C48A"/>
+    <path d="M 186 238 C 186 330, 326 330, 326 238 C 314 270, 292 284, 256 286 C 220 284, 198 270, 186 238 Z" fill="#FFFFFF"/>
+    <path d="M 226 258 Q 256 244, 286 258 Q 256 268, 226 258 Z" fill="#FFFFFF"/>
+    <path d="M 168 206 C 176 120, 336 120, 344 206 C 300 176, 212 176, 168 206 Z" fill="url(#shemagh_check_fam)"/>
+    <path d="M 172 150 Q 256 116, 340 150" fill="none" stroke="#222222" stroke-width="18"/>
+    <path d="M 170 168 Q 256 136, 342 168" fill="none" stroke="#222222" stroke-width="18"/>
+    <circle cx="224" cy="222" r="14" fill="#FFFFFF"/>
+    <circle cx="222" cy="222" r="8" fill="#222222" stroke="none"/>
+    <circle cx="219" cy="218" r="3" fill="#FFFFFF" stroke="none"/>
+    <circle cx="288" cy="222" r="14" fill="#FFFFFF"/>
+    <circle cx="286" cy="222" r="8" fill="#222222" stroke="none"/>
+    <circle cx="283" cy="218" r="3" fill="#FFFFFF" stroke="none"/>
+    <path d="M 176 182 Q 186 176, 196 182 M 316 182 Q 326 176, 336 182" fill="none" stroke-width="4"/>
+    <path d="M 236 272 Q 256 286, 276 272" fill="none"/>
+  </g>
+
+  <!-- 6. grandma (black sheila, glasses, purple dress) (col 5, row 0) -->
+  <g id="grandma" transform="translate(2560, 0)" stroke="#3B2A20" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 116 500 C 116 322, 396 322, 396 500 Z" fill="#8E44AD"/>
+    <path d="M 256 112 C 136 112, 140 260, 160 340 C 176 392, 336 392, 352 340 C 372 260, 376 112, 256 112 Z" fill="#222222"/>
+    <ellipse cx="256" cy="230" rx="70" ry="80" fill="#E8C48A"/>
+    <circle cx="224" cy="220" r="14" fill="#FFFFFF"/>
+    <circle cx="222" cy="220" r="8" fill="#222222" stroke="none"/>
+    <circle cx="219" cy="216" r="3" fill="#FFFFFF" stroke="none"/>
+    <circle cx="288" cy="220" r="14" fill="#FFFFFF"/>
+    <circle cx="286" cy="220" r="8" fill="#222222" stroke="none"/>
+    <circle cx="283" cy="216" r="3" fill="#FFFFFF" stroke="none"/>
+    <circle cx="224" cy="220" r="24" fill="none" stroke="#8B5A2B" stroke-width="6"/>
+    <circle cx="288" cy="220" r="24" fill="none" stroke="#8B5A2B" stroke-width="6"/>
+    <line x1="248" y1="220" x2="264" y2="220" stroke="#8B5A2B" stroke-width="6"/>
+    <path d="M 196 254 Q 204 262, 212 254 M 300 254 Q 308 262, 316 254" fill="none" stroke-width="4"/>
+    <path d="M 234 264 Q 256 282, 278 264" fill="none"/>
+  </g>
+
+</svg>

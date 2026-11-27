@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <!-- Scene: scene_apple_tree (1920x1080, no transparency) -->
+  <defs>
+    <linearGradient id="sky_grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8FD4FF"/>
+      <stop offset="100%" stop-color="#BDE7FF"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="0" y="0" width="1920" height="620" fill="url(#sky_grad)"/>
+  <circle cx="280" cy="180" r="76" fill="#FFD60A" stroke="#3B2A20" stroke-width="6"/>
+  <path d="M 0 600 Q 480 540, 960 590 Q 1440 640, 1920 570 L 1920 1080 L 0 1080 Z" fill="#7FBF6A"/>
+  <path d="M 0 790 Q 960 740, 1920 800 L 1920 1080 L 0 1080 Z" fill="#F3D9A4"/>
+
+  <!-- Giant Apple Tree -->
+  <g id="apple_tree" stroke="#3B2A20" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 885 780 C 895 620, 895 490, 880 410 L 1040 410 C 1025 490, 1025 620, 1035 780 Z" fill="#8B5A2B"/>
+    <circle cx="960" cy="275" r="210" fill="#2DB34A"/>
+    <circle cx="775" cy="335" r="145" fill="#2DB34A"/>
+    <circle cx="1145" cy="335" r="145" fill="#2DB34A"/>
+    <circle cx="840" cy="215" r="34" fill="#E63946"/>
+    <circle cx="1030" cy="235" r="34" fill="#E63946"/>
+    <circle cx="940" cy="335" r="34" fill="#E63946"/>
+    <circle cx="745" cy="345" r="32" fill="#E63946"/>
+    <circle cx="1145" cy="325" r="32" fill="#E63946"/>
+  </g>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <!-- Scene: scene_palm (1920x1080, no transparency) -->
+  <defs>
+    <linearGradient id="sky_grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8FD4FF"/>
+      <stop offset="100%" stop-color="#BDE7FF"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="0" y="0" width="1920" height="620" fill="url(#sky_grad)"/>
+  <circle cx="1640" cy="180" r="82" fill="#FFD60A" stroke="#3B2A20" stroke-width="6"/>
+  <path d="M 0 580 Q 480 510, 960 580 Q 1440 650, 1920 560 L 1920 1080 L 0 1080 Z" fill="#F3D9A4"/>
+  <ellipse cx="960" cy="790" rx="540" ry="130" fill="#7FBF6A" stroke="#3B2A20" stroke-width="6"/>
+
+  <!-- Big Palm Tree with Dates -->
+  <g id="palm_tree" stroke="#3B2A20" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 910 780 C 890 580, 910 410, 945 270 L 995 280 C 970 420, 965 585, 995 780 Z" fill="#8B5A2B"/>
+    <path d="M 960 275 C 820 175, 630 205, 550 315 C 680 285, 820 275, 960 275 Z" fill="#7FBF6A"/>
+    <path d="M 960 275 C 850 110, 680 75, 600 135 C 720 165, 845 215, 960 275 Z" fill="#2DB34A"/>
+    <path d="M 960 275 C 940 100, 1080 40, 1180 85 C 1100 140, 1030 205, 960 275 Z" fill="#2DB34A"/>
+    <path d="M 960 275 C 1090 175, 1270 205, 1345 315 C 1220 285, 1090 275, 960 275 Z" fill="#7FBF6A"/>
+    <path d="M 915 285 L 905 308 M 915 285 L 927 312" fill="none" stroke="#FF8C1A" stroke-width="6"/>
+    <ellipse cx="887" cy="318" rx="11" ry="15" fill="#8B5A2B"/>
+    <ellipse cx="909" cy="314" rx="11" ry="15" fill="#8B5A2B"/>
+    <ellipse cx="931" cy="320" rx="11" ry="15" fill="#8B5A2B"/>
+    <ellipse cx="895" cy="342" rx="11" ry="15" fill="#8B5A2B"/>
+    <ellipse cx="919" cy="340" rx="11" ry="15" fill="#8B5A2B"/>
+    <ellipse cx="941" cy="344" rx="11" ry="15" fill="#8B5A2B"/>
+    <ellipse cx="907" cy="364" rx="11" ry="15" fill="#8B5A2B"/>
+    <ellipse cx="929" cy="366" rx="11" ry="15" fill="#8B5A2B"/>
+    <path d="M 1022 285 L 1012 308 M 1022 285 L 1034 312" fill="none" stroke="#FF8C1A" stroke-width="6"/>
+    <ellipse cx="994" cy="318" rx="11" ry="15" fill="#8B5A2B"/>
+    <ellipse cx="1016" cy="314" rx="11" ry="15" fill="#8B5A2B"/>
+    <ellipse cx="1038" cy="320" rx="11" ry="15" fill="#8B5A2B"/>
+    <ellipse cx="1002" cy="342" rx="11" ry="15" fill="#8B5A2B"/>
+    <ellipse cx="1026" cy="340" rx="11" ry="15" fill="#8B5A2B"/>
+    <ellipse cx="1048" cy="344" rx="11" ry="15" fill="#8B5A2B"/>
+    <ellipse cx="1014" cy="364" rx="11" ry="15" fill="#8B5A2B"/>
+    <ellipse cx="1036" cy="366" rx="11" ry="15" fill="#8B5A2B"/>
+  </g>
+</svg>

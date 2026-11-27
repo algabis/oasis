@@ -1,0 +1,304 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2048 1024" width="2048" height="1024">
+  <!-- Sheet: desert_sea (4x2, 2048x1024) | Facing left -->
+
+  <!-- 1. falcon (col 0, row 0) -->
+  <g id="falcon" transform="translate(0, 0)" stroke="#3B2A20" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <g id="leg_fl">
+      <path d="M 226 364 L 220 430 M 200 434 L 238 434" fill="none" stroke="#FFD60A" stroke-width="10"/>
+    </g>
+    <g id="leg_fr">
+      <path d="M 272 366 L 266 436 M 246 440 L 284 440" fill="none" stroke="#FFD60A" stroke-width="10"/>
+    </g>
+    <g id="tail">
+      <path d="M 332 326 L 418 396 L 372 418 L 306 350 Z" fill="#6F441F"/>
+    </g>
+    <g id="body">
+      <path d="M 178 232 C 178 182, 344 196, 356 284 C 364 344, 312 376, 250 374 C 194 372, 174 316, 178 232 Z" fill="#8B5A2B"/>
+      <ellipse cx="222" cy="306" rx="44" ry="52" fill="#F2D7A8" stroke="none"/>
+    </g>
+    <g id="wing_l">
+      <path d="M 244 234 C 306 232, 366 286, 354 344 C 330 356, 266 336, 240 286 Z" fill="#6F441F"/>
+    </g>
+    <g id="head">
+      <circle cx="198" cy="172" r="64" fill="#8B5A2B"/>
+      <path d="M 140 196 C 150 226, 188 236, 216 220 C 196 214, 168 206, 150 190 Z" fill="#F2D7A8" stroke="none"/>
+      <path d="M 160 172 C 152 192, 158 210, 172 224 C 182 208, 182 190, 178 174 Z" fill="#3B2A20" stroke="none"/>
+    </g>
+    <g id="beak">
+      <path d="M 140 160 C 112 156, 92 172, 96 200 C 102 188, 116 184, 138 192 Z" fill="#FFD60A"/>
+    </g>
+    <g id="eye_l">
+      <circle cx="168" cy="158" r="20" fill="#FFD60A"/>
+      <circle cx="168" cy="158" r="13" fill="#FFFFFF"/>
+      <circle cx="164" cy="158" r="9" fill="#222222" stroke="none"/>
+      <circle cx="161" cy="154" r="3.5" fill="#FFFFFF" stroke="none"/>
+    </g>
+    <g id="mouth">
+      <path d="M 112 186 L 134 188" fill="none" stroke-width="4"/>
+    </g>
+  </g>
+
+  <!-- 2. dhub_lizard (Arabian spiny-tailed lizard, friendly) (col 1, row 0) -->
+  <g id="dhub_lizard" transform="translate(512, 0)" stroke="#3B2A20" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <g id="leg_bl">
+      <path d="M 352 322 L 386 360 L 408 362 C 418 364, 416 378, 406 378 L 372 378 L 328 336 Z" fill="#C49A45"/>
+    </g>
+    <g id="leg_fl">
+      <path d="M 236 322 L 216 362 L 194 366 C 184 368, 186 382, 196 382 L 228 380 L 260 334 Z" fill="#C49A45"/>
+    </g>
+    <g id="tail">
+      <path d="M 350 298 C 410 292, 466 312, 490 342 C 456 352, 410 350, 350 342 Z" fill="#E8C48A"/>
+      <path d="M 372 304 L 380 288 L 388 305 Z" fill="#C49A45"/><path d="M 398 306 L 406 290 L 414 307 Z" fill="#C49A45"/><path d="M 424 310 L 432 294 L 440 311 Z" fill="#C49A45"/><path d="M 448 316 L 456 300 L 464 317 Z" fill="#C49A45"/>
+      <path d="M 392 304 C 386 318, 388 334, 394 344 M 420 308 C 414 320, 416 334, 422 344 M 446 316 C 442 326, 444 336, 448 343" fill="none" stroke="#C49A45" stroke-width="6"/>
+    </g>
+    <g id="body">
+      <ellipse cx="262" cy="316" rx="120" ry="44" fill="#E8C48A"/>
+      <ellipse cx="262" cy="342" rx="92" ry="14" fill="#F3D9A4" stroke="none"/>
+      <ellipse cx="226" cy="300" rx="14" ry="9" fill="#C49A45" stroke="none"/>
+      <ellipse cx="270" cy="294" rx="16" ry="10" fill="#C49A45" stroke="none"/>
+      <ellipse cx="316" cy="300" rx="14" ry="9" fill="#C49A45" stroke="none"/>
+      <ellipse cx="292" cy="320" rx="11" ry="7" fill="#C49A45" stroke="none"/>
+      <ellipse cx="246" cy="322" rx="11" ry="7" fill="#C49A45" stroke="none"/>
+    </g>
+    <g id="leg_br">
+      <path d="M 320 336 L 344 386 L 372 390 C 382 392, 380 406, 370 406 L 334 404 L 294 346 Z" fill="#E8C48A"/>
+      <path d="M 372 390 L 386 386 M 370 406 L 384 410" fill="none" stroke-width="4"/>
+    </g>
+    <g id="leg_fr">
+      <path d="M 196 334 L 166 380 L 140 384 C 130 386, 132 400, 142 400 L 178 398 L 226 346 Z" fill="#E8C48A"/>
+      <path d="M 140 384 L 126 380 M 142 400 L 128 404" fill="none" stroke-width="4"/>
+    </g>
+    <g id="head">
+      <path d="M 66 300 C 62 266, 100 246, 150 250 C 190 254, 208 280, 202 308 C 196 334, 162 346, 118 344 C 82 342, 68 324, 66 300 Z" fill="#E8C48A"/>
+      <ellipse cx="174" cy="290" rx="9" ry="6" fill="#C49A45" stroke="none"/>
+      <circle cx="74" cy="294" r="3.5" fill="#3B2A20" stroke="none"/>
+    </g>
+    <g id="eye_r">
+      <circle cx="104" cy="272" r="13" fill="#FFFFFF"/>
+      <circle cx="101" cy="272" r="7.5" fill="#222222" stroke="none"/>
+      <circle cx="98" cy="268" r="3" fill="#FFFFFF" stroke="none"/>
+    </g>
+    <g id="eye_l">
+      <circle cx="142" cy="270" r="15" fill="#FFFFFF"/>
+      <circle cx="138" cy="270" r="9" fill="#222222" stroke="none"/>
+      <circle cx="135" cy="266" r="3.5" fill="#FFFFFF" stroke="none"/>
+    </g>
+    <g id="mouth">
+      <path d="M 74 314 Q 110 332, 160 320" fill="none"/>
+    </g>
+  </g>
+
+  <!-- 3. gazelle (col 2, row 0) -->
+  <g id="gazelle" transform="translate(1024, 0)" stroke="#3B2A20" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <g id="leg_bl">
+      <rect x="336" y="330" width="22" height="122" rx="10" fill="#C48B50"/>
+    </g>
+    <g id="leg_fl">
+      <rect x="226" y="330" width="22" height="122" rx="10" fill="#C48B50"/>
+    </g>
+    <g id="tail">
+      <path d="M 398 256 C 424 244, 434 268, 414 288 Z" fill="#FFFFFF"/>
+    </g>
+    <g id="body">
+      <path d="M 192 252 C 192 214, 404 214, 404 286 C 404 338, 356 350, 294 350 C 232 350, 190 322, 184 266 C 176 218, 174 166, 178 134 L 210 142 C 208 184, 204 222, 192 252 Z" fill="#E8C48A"/>
+      <ellipse cx="298" cy="328" rx="68" ry="18" fill="#FFFFFF" stroke="none"/>
+    </g>
+    <g id="leg_br">
+      <rect x="358" y="336" width="24" height="126" rx="11" fill="#E8C48A"/>
+      <rect x="358" y="442" width="24" height="20" rx="6" fill="#222222"/>
+    </g>
+    <g id="leg_fr">
+      <rect x="202" y="336" width="24" height="126" rx="11" fill="#E8C48A"/>
+      <rect x="202" y="442" width="24" height="20" rx="6" fill="#222222"/>
+    </g>
+    <g id="horn">
+      <path d="M 186 106 C 194 64, 214 50, 224 66" fill="none" stroke-width="10"/>
+      <path d="M 162 104 C 170 64, 190 50, 200 66" fill="none" stroke-width="10"/>
+    </g>
+    <g id="ear_r">
+      <ellipse cx="208" cy="120" rx="22" ry="11" transform="rotate(-14 208 120)" fill="#C48B50"/>
+    </g>
+    <g id="head">
+      <path d="M 94 160 C 90 112, 142 90, 188 108 C 216 120, 218 164, 192 190 C 166 212, 114 210, 86 188 C 72 176, 78 166, 94 160 Z" fill="#E8C48A"/>
+      <circle cx="90" cy="168" r="4" fill="#3B2A20" stroke="none"/>
+    </g>
+    <g id="ear_l">
+      <ellipse cx="192" cy="128" rx="22" ry="11" transform="rotate(8 192 128)" fill="#E8C48A"/>
+    </g>
+    <g id="eye_r">
+      <circle cx="116" cy="144" r="13" fill="#FFFFFF"/>
+      <circle cx="113" cy="144" r="7.5" fill="#222222" stroke="none"/>
+      <circle cx="110" cy="140" r="3" fill="#FFFFFF" stroke="none"/>
+    </g>
+    <g id="eye_l">
+      <circle cx="154" cy="146" r="15" fill="#FFFFFF"/>
+      <circle cx="150" cy="146" r="8.5" fill="#222222" stroke="none"/>
+      <circle cx="147" cy="142" r="3.5" fill="#FFFFFF" stroke="none"/>
+    </g>
+    <g id="mouth">
+      <path d="M 90 184 Q 108 196, 124 184" fill="none"/>
+    </g>
+  </g>
+
+  <!-- 4. turtle (col 3, row 0) -->
+  <g id="turtle" transform="translate(1536, 0)" stroke="#3B2A20" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <g id="leg_bl">
+      <ellipse cx="358" cy="368" rx="24" ry="30" fill="#2DB34A"/>
+    </g>
+    <g id="leg_fl">
+      <ellipse cx="222" cy="368" rx="24" ry="30" fill="#2DB34A"/>
+    </g>
+    <g id="tail">
+      <path d="M 412 316 L 456 326 L 418 344 Z" fill="#7FBF6A"/>
+    </g>
+    <g id="body">
+      <path d="M 164 320 C 164 184, 424 184, 424 320 Z" fill="#2DB34A"/>
+      <clipPath id="turtle_shell_clip"><path d="M 164 320 C 164 184, 424 184, 424 320 Z"/></clipPath>
+      <g clip-path="url(#turtle_shell_clip)" stroke-width="5">
+        <path d="M 262 240 L 326 240 L 350 280 L 326 318 L 262 318 L 238 280 Z" fill="#7FBF6A"/>
+        <path d="M 262 240 L 238 190 M 326 240 L 350 190 M 238 280 L 150 290 M 350 280 L 440 290 M 262 318 L 240 330 M 326 318 L 348 330" fill="none"/>
+      </g>
+      <rect x="156" y="316" width="276" height="32" rx="16" fill="#F3D9A4"/>
+    </g>
+    <g id="leg_br">
+      <ellipse cx="378" cy="376" rx="26" ry="32" fill="#7FBF6A"/>
+    </g>
+    <g id="leg_fr">
+      <ellipse cx="204" cy="376" rx="26" ry="32" fill="#7FBF6A"/>
+    </g>
+    <g id="head">
+      <path d="M 62 268 C 58 214, 126 196, 166 226 C 188 244, 186 294, 162 316 C 134 334, 68 320, 62 268 Z" fill="#7FBF6A"/>
+    </g>
+    <g id="eye_l">
+      <circle cx="112" cy="252" r="16" fill="#FFFFFF"/>
+      <circle cx="108" cy="252" r="9.5" fill="#222222" stroke="none"/>
+      <circle cx="105" cy="248" r="4" fill="#FFFFFF" stroke="none"/>
+    </g>
+    <g id="mouth">
+      <path d="M 74 288 Q 94 304, 114 288" fill="none"/>
+    </g>
+  </g>
+
+  <!-- 5. whale (col 0, row 1) -->
+  <g id="whale" transform="translate(0, 512)" stroke="#3B2A20" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <g id="tail">
+      <path d="M 384 292 C 424 272, 444 224, 466 208 C 474 236, 462 274, 434 298 C 464 314, 474 348, 464 374 C 440 356, 418 328, 384 316 Z" fill="#1D6FE0"/>
+    </g>
+    <g id="body">
+      <path d="M 56 296 C 56 178, 224 152, 326 198 C 384 224, 408 278, 396 326 C 382 372, 294 392, 186 392 C 98 392, 56 346, 56 296 Z" fill="#1D6FE0"/>
+      <path d="M 80 342 C 120 380, 268 386, 336 352 C 300 326, 150 320, 80 342 Z" fill="#FFFFFF" stroke="none"/>
+    </g>
+    <g id="fin">
+      <path d="M 224 334 C 242 384, 288 392, 298 354 C 282 332, 250 326, 224 334 Z" fill="#1D6FE0"/>
+    </g>
+    <g id="head">
+      <path d="M 224 174 C 216 126, 184 106, 166 122 M 234 174 C 246 126, 278 106, 294 122" fill="none" stroke="#BDE7FF" stroke-width="10"/>
+    </g>
+    <g id="eye_l">
+      <circle cx="136" cy="264" r="18" fill="#FFFFFF"/>
+      <circle cx="132" cy="264" r="10" fill="#222222" stroke="none"/>
+      <circle cx="128" cy="259" r="4" fill="#FFFFFF" stroke="none"/>
+    </g>
+    <g id="mouth">
+      <path d="M 74 316 Q 112 340, 152 316" fill="none"/>
+    </g>
+  </g>
+
+  <!-- 6. octopus (friendly, round) (col 1, row 1) -->
+  <g id="octopus" transform="translate(512, 512)" stroke="#3B2A20" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <g id="body">
+      <path d="M 118 334 C 86 364, 96 426, 134 420 C 156 416, 162 374, 174 352 C 186 384, 190 434, 226 432 C 254 430, 252 380, 260 354 C 272 382, 282 432, 314 428 C 344 424, 336 374, 340 348 C 358 378, 386 416, 412 396 C 434 378, 404 328, 368 308 Z" fill="#8E44AD"/>
+    </g>
+    <g id="head">
+      <ellipse cx="256" cy="226" rx="126" ry="118" fill="#8E44AD"/>
+      <ellipse cx="212" cy="166" rx="28" ry="16" transform="rotate(-24 212 166)" fill="#B472D0" stroke="none"/>
+    </g>
+    <g id="eye_r">
+      <circle cx="196" cy="234" r="20" fill="#FFFFFF"/>
+      <circle cx="192" cy="234" r="11" fill="#222222" stroke="none"/>
+      <circle cx="188" cy="229" r="4" fill="#FFFFFF" stroke="none"/>
+    </g>
+    <g id="eye_l">
+      <circle cx="268" cy="234" r="20" fill="#FFFFFF"/>
+      <circle cx="264" cy="234" r="11" fill="#222222" stroke="none"/>
+      <circle cx="260" cy="229" r="4" fill="#FFFFFF" stroke="none"/>
+    </g>
+    <g id="mouth">
+      <path d="M 212 276 Q 232 296, 252 276" fill="none"/>
+    </g>
+  </g>
+
+  <!-- 7. bird_small (sparrow) (col 2, row 1) -->
+  <g id="bird_small" transform="translate(1024, 512)" stroke="#3B2A20" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <g id="leg_fl">
+      <path d="M 238 352 L 238 416 M 216 418 L 252 418" fill="none" stroke="#FF8C1A" stroke-width="8"/>
+    </g>
+    <g id="leg_fr">
+      <path d="M 282 354 L 282 422 M 260 424 L 296 424" fill="none" stroke="#FF8C1A" stroke-width="8"/>
+    </g>
+    <g id="tail">
+      <path d="M 352 284 L 444 234 L 426 298 Z" fill="#8B5A2B"/>
+    </g>
+    <g id="body">
+      <ellipse cx="266" cy="288" rx="104" ry="80" fill="#8B5A2B"/>
+      <ellipse cx="222" cy="308" rx="54" ry="44" fill="#F2D7A8" stroke="none"/>
+    </g>
+    <g id="wing_l">
+      <path d="M 244 252 C 304 238, 356 264, 344 306 C 330 336, 266 334, 240 296 Z" fill="#6F441F"/>
+    </g>
+    <g id="head">
+      <circle cx="192" cy="204" r="66" fill="#8B5A2B"/>
+      <ellipse cx="182" cy="232" rx="34" ry="22" fill="#F2D7A8" stroke="none"/>
+    </g>
+    <g id="beak">
+      <path d="M 134 198 L 96 214 L 136 226 Z" fill="#FFD60A"/>
+    </g>
+    <g id="eye_l">
+      <circle cx="164" cy="188" r="16" fill="#FFFFFF"/>
+      <circle cx="160" cy="188" r="9.5" fill="#222222" stroke="none"/>
+      <circle cx="157" cy="184" r="3.5" fill="#FFFFFF" stroke="none"/>
+    </g>
+    <g id="mouth">
+      <path d="M 110 214 L 134 214" fill="none"/>
+    </g>
+  </g>
+
+  <!-- 8. bee (col 3, row 1) -->
+  <g id="bee" transform="translate(1536, 512)" stroke="#3B2A20" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <g id="wing_r">
+      <ellipse cx="264" cy="162" rx="44" ry="62" transform="rotate(-18 264 162)" fill="#FFFFFF" opacity="0.85"/>
+    </g>
+    <g id="wing_l">
+      <ellipse cx="316" cy="174" rx="44" ry="62" transform="rotate(14 316 174)" fill="#FFFFFF" opacity="0.85"/>
+    </g>
+    <g id="tail">
+      <path d="M 402 296 L 444 306 L 404 322 Z" fill="#222222"/>
+    </g>
+    <g id="body">
+      <ellipse cx="292" cy="306" rx="116" ry="88" fill="#FFD60A"/>
+      <path d="M 248 224 C 266 266, 266 346, 248 388" fill="none" stroke="#222222" stroke-width="26"/>
+      <path d="M 308 220 C 326 266, 326 346, 308 392" fill="none" stroke="#222222" stroke-width="26"/>
+      <path d="M 364 238 C 378 274, 378 338, 364 374" fill="none" stroke="#222222" stroke-width="22"/>
+    </g>
+    <g id="head">
+      <circle cx="176" cy="274" r="76" fill="#FFD60A"/>
+      <path d="M 164 202 C 154 166, 134 156, 126 168" fill="none" stroke-width="6"/>
+      <circle cx="124" cy="168" r="9" fill="#222222"/>
+      <path d="M 192 202 C 198 164, 218 156, 224 170" fill="none" stroke-width="6"/>
+      <circle cx="226" cy="170" r="9" fill="#222222"/>
+    </g>
+    <g id="eye_r">
+      <circle cx="138" cy="264" r="15" fill="#FFFFFF"/>
+      <circle cx="135" cy="264" r="8.5" fill="#222222" stroke="none"/>
+      <circle cx="132" cy="260" r="3.5" fill="#FFFFFF" stroke="none"/>
+    </g>
+    <g id="eye_l">
+      <circle cx="184" cy="266" r="16" fill="#FFFFFF"/>
+      <circle cx="180" cy="266" r="9.5" fill="#222222" stroke="none"/>
+      <circle cx="177" cy="262" r="4" fill="#FFFFFF" stroke="none"/>
+    </g>
+    <g id="mouth">
+      <path d="M 134 306 Q 154 324, 174 306" fill="none"/>
+    </g>
+  </g>
+</svg>

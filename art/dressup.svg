@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 512" width="1024" height="512">
+  <!-- Sheet: dressup (2x1, 1024x512) | Round toddler bases with matching clothing anchors -->
+
+  <!-- 1. boy_base (col 0, row 0) -->
+  <g id="boy_base" transform="translate(0, 0)" stroke="#3B2A20" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <g id="leg_l">
+      <rect x="204" y="336" width="38" height="114" rx="18" fill="#E8C48A"/>
+      <ellipse cx="216" cy="454" rx="26" ry="14" fill="#E8C48A"/>
+    </g>
+    <g id="leg_r">
+      <rect x="270" y="336" width="38" height="114" rx="18" fill="#E8C48A"/>
+      <ellipse cx="296" cy="454" rx="26" ry="14" fill="#E8C48A"/>
+    </g>
+    <g id="arm_l">
+      <path d="M 192 224 L 126 278 C 112 290, 130 314, 146 302 L 204 256 Z" fill="#E8C48A"/>
+    </g>
+    <g id="arm_r">
+      <path d="M 320 224 L 386 278 C 400 290, 382 314, 366 302 L 308 256 Z" fill="#E8C48A"/>
+    </g>
+    <g id="body">
+      <rect x="190" y="214" width="132" height="132" rx="44" fill="#FFFFFF"/>
+      <rect x="190" y="308" width="132" height="44" rx="20" fill="#BDE7FF"/>
+    </g>
+    <g id="head">
+      <circle cx="256" cy="136" r="68" fill="#E8C48A"/>
+      <path d="M 190 116 C 194 68, 318 68, 322 116 C 300 94, 212 94, 190 116 Z" fill="#222222"/>
+      <circle cx="186" cy="142" r="14" fill="#E8C48A"/>
+      <circle cx="326" cy="142" r="14" fill="#E8C48A"/>
+    </g>
+    <g id="eye_l">
+      <circle cx="232" cy="140" r="8" fill="#222222" stroke="none"/>
+      <circle cx="229" cy="137" r="3" fill="#FFFFFF" stroke="none"/>
+    </g>
+    <g id="eye_r">
+      <circle cx="280" cy="140" r="8" fill="#222222" stroke="none"/>
+      <circle cx="277" cy="137" r="3" fill="#FFFFFF" stroke="none"/>
+    </g>
+    <g id="mouth">
+      <path d="M 238 166 Q 256 182, 274 166" fill="none"/>
+    </g>
+  </g>
+
+  <!-- 2. girl_base (col 1, row 0) -->
+  <g id="girl_base" transform="translate(512, 0)" stroke="#3B2A20" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <g id="leg_l">
+      <rect x="204" y="336" width="38" height="114" rx="18" fill="#E8C48A"/>
+      <ellipse cx="216" cy="454" rx="26" ry="14" fill="#E8C48A"/>
+    </g>
+    <g id="leg_r">
+      <rect x="270" y="336" width="38" height="114" rx="18" fill="#E8C48A"/>
+      <ellipse cx="296" cy="454" rx="26" ry="14" fill="#E8C48A"/>
+    </g>
+    <g id="arm_l">
+      <path d="M 192 224 L 126 278 C 112 290, 130 314, 146 302 L 204 256 Z" fill="#E8C48A"/>
+    </g>
+    <g id="arm_r">
+      <path d="M 320 224 L 386 278 C 400 290, 382 314, 366 302 L 308 256 Z" fill="#E8C48A"/>
+    </g>
+    <g id="body">
+      <rect x="190" y="214" width="132" height="132" rx="44" fill="#FFFFFF"/>
+      <rect x="190" y="308" width="132" height="44" rx="20" fill="#FF6FB5"/>
+    </g>
+    <g id="head">
+      <circle cx="176" cy="116" r="24" fill="#222222"/>
+      <circle cx="336" cy="116" r="24" fill="#222222"/>
+      <circle cx="256" cy="136" r="68" fill="#E8C48A"/>
+      <path d="M 190 116 C 194 68, 318 68, 322 116 C 300 94, 212 94, 190 116 Z" fill="#222222"/>
+      <circle cx="186" cy="142" r="14" fill="#E8C48A"/>
+      <circle cx="326" cy="142" r="14" fill="#E8C48A"/>
+    </g>
+    <g id="eye_l">
+      <circle cx="232" cy="140" r="8" fill="#222222" stroke="none"/>
+      <circle cx="229" cy="137" r="3" fill="#FFFFFF" stroke="none"/>
+    </g>
+    <g id="eye_r">
+      <circle cx="280" cy="140" r="8" fill="#222222" stroke="none"/>
+      <circle cx="277" cy="137" r="3" fill="#FFFFFF" stroke="none"/>
+    </g>
+    <g id="mouth">
+      <path d="M 238 166 Q 256 182, 274 166" fill="none"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Coloring Page: coloring_thobe (1024x1024) | Outlines only, closed #FFFFFF regions -->
+  <g id="coloring_thobe" stroke="#3B2A20" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="#FFFFFF">
+    <g id="region_sleeve_left">
+      <path d="M 334 236 L 204 572 C 214 598, 272 614, 298 600 L 358 392 Z"/>
+    </g>
+    <g id="region_sleeve_right">
+      <path d="M 690 236 L 820 572 C 810 598, 752 614, 726 600 L 666 392 Z"/>
+    </g>
+    <g id="region_body">
+      <path d="M 440 196 C 470 222, 554 222, 584 196 L 690 236 L 712 868 C 712 906, 312 906, 312 868 L 334 236 Z"/>
+      <path d="M 512 232 L 512 420" fill="none"/>
+      <circle cx="512" cy="280" r="7" fill="#3B2A20" stroke="none"/>
+      <circle cx="512" cy="330" r="7" fill="#3B2A20" stroke="none"/>
+      <circle cx="512" cy="380" r="7" fill="#3B2A20" stroke="none"/>
+    </g>
+    <g id="region_collar">
+      <path d="M 436 168 C 468 198, 556 198, 588 168 L 594 208 C 558 240, 466 240, 430 208 Z"/>
+    </g>
+  </g>
+</svg>

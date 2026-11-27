@@ -1,0 +1,37 @@
+{
+  "sheets": [
+    "farm.svg",
+    "desert_sea.svg",
+    "food.svg",
+    "things.svg",
+    "clothes.svg",
+    "family.svg",
+    "nature.svg",
+    "mascot.svg",
+    "dressup.svg"
+  ],
+  "coloring": [
+    "coloring_cow.svg",
+    "coloring_camel.svg",
+    "coloring_fish.svg",
+    "coloring_apple.svg",
+    "coloring_thobe.svg",
+    "coloring_car.svg"
+  ],
+  "map": "oasis_map.svg",
+  "layout": {
+    "width": 1280,
+    "height": 800,
+    "camel": { "x": 1180, "y": 420 },
+    "moon": { "x": 80, "y": 70, "r": 48 },
+    "spots": {
+      "spot_home": { "x": 640, "y": 373, "r": 110, "place": "tent" },
+      "spot_apple_tree": { "x": 240, "y": 187, "r": 100, "place": "apple" },
+      "spot_playground": { "x": 640, "y": 173, "r": 100, "place": "play" },
+      "spot_farm": { "x": 1027, "y": 187, "r": 110, "place": "farm" },
+      "spot_palm": { "x": 253, "y": 587, "r": 100, "place": "palm" },
+      "spot_paint_tent": { "x": 640, "y": 613, "r": 100, "place": "paint" },
+      "spot_rainbow": { "x": 1040, "y": 573, "r": 110, "place": "rainbow" }
+    }
+  }
+}

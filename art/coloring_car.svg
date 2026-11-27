@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Coloring Page: coloring_car (1024x1024) | Outlines only, closed #FFFFFF regions -->
+  <g id="coloring_car" stroke="#3B2A20" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="#FFFFFF">
+    <g id="region_roof">
+      <path d="M 328 472 C 368 304, 472 264, 632 264 C 752 264, 808 332, 844 472 Z"/>
+    </g>
+    <g id="region_window_1">
+      <path d="M 372 452 C 408 332, 472 308, 568 308 L 568 452 Z"/>
+    </g>
+    <g id="region_window_2">
+      <path d="M 608 308 C 704 308, 756 344, 792 452 L 608 452 Z"/>
+    </g>
+    <g id="region_body">
+      <path d="M 128 512 C 128 452, 216 432, 328 452 L 848 452 C 912 452, 932 508, 932 592 L 932 692 C 932 724, 904 744, 868 744 L 172 744 C 132 744, 112 716, 112 664 Z"/>
+    </g>
+    <g id="region_wheel_1">
+      <circle cx="304" cy="744" r="112"/>
+      <circle cx="304" cy="744" r="52"/>
+    </g>
+    <g id="region_wheel_2">
+      <circle cx="744" cy="744" r="112"/>
+      <circle cx="744" cy="744" r="52"/>
+    </g>
+  </g>
+</svg>

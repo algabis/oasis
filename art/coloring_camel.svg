@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Coloring Page: coloring_camel (1024x1024) | Outlines only, closed #FFFFFF regions -->
+  <g id="coloring_camel" stroke="#3B2A20" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="#FFFFFF">
+    <g id="region_leg_3">
+      <path d="M 664 680 L 652 892 C 650 924, 706 924, 708 892 L 720 680 Z"/>
+    </g>
+    <g id="region_leg_1">
+      <path d="M 456 680 L 444 892 C 442 924, 498 924, 500 892 L 512 680 Z"/>
+    </g>
+    <g id="region_tail">
+      <path d="M 822 566 C 864 586, 878 640, 868 690 C 890 712, 872 748, 848 734 C 828 720, 838 690, 842 668 C 848 630, 836 604, 812 594 Z"/>
+    </g>
+    <g id="region_hump">
+      <path d="M 512 486 C 522 290, 742 290, 752 492 Z"/>
+    </g>
+    <g id="region_body">
+      <path d="M 404 524 C 384 470, 336 420, 304 352 L 384 314 C 404 378, 436 430, 486 452 C 600 418, 822 438, 830 584 C 838 704, 720 752, 600 754 C 470 756, 380 722, 372 624 C 370 574, 386 548, 404 524 Z"/>
+    </g>
+    <g id="region_leg_4">
+      <path d="M 716 692 L 708 904 C 706 936, 762 936, 764 904 L 776 692 Z"/>
+    </g>
+    <g id="region_leg_2">
+      <path d="M 412 692 L 400 904 C 398 936, 454 936, 456 904 L 472 692 Z"/>
+    </g>
+    <g id="region_head">
+      <ellipse cx="378" cy="214" rx="20" ry="34" transform="rotate(24 378 214)"/>
+      <path d="M 196 290 C 190 240, 240 204, 304 204 C 366 204, 410 236, 410 288 C 410 336, 372 366, 314 370 L 236 378 C 184 382, 150 360, 148 326 C 146 306, 166 292, 196 290 Z"/>
+      <circle cx="300" cy="268" r="26"/>
+      <circle cx="292" cy="270" r="12" fill="#3B2A20" stroke="none"/>
+      <path d="M 276 236 Q 300 224, 322 236" fill="none"/>
+      <path d="M 168 312 Q 178 304, 186 314" fill="none"/>
+      <path d="M 170 348 Q 200 366, 234 350" fill="none"/>
+    </g>
+  </g>
+</svg>

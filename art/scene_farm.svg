@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <!-- Scene: scene_farm (1920x1080, no transparency) -->
+  <defs>
+    <linearGradient id="sky_grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8FD4FF"/>
+      <stop offset="100%" stop-color="#BDE7FF"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="0" y="0" width="1920" height="620" fill="url(#sky_grad)"/>
+  <circle cx="260" cy="180" r="76" fill="#FFD60A" stroke="#3B2A20" stroke-width="6"/>
+  <path d="M 820 210 C 770 210, 760 150, 805 135 C 805 85, 870 70, 900 105 C 925 65, 995 70, 1005 120 C 1050 115, 1070 175, 1035 210 Z" fill="#FFFFFF" stroke="#3B2A20" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Rolling hills & ground -->
+  <path d="M 0 560 Q 480 480, 960 560 Q 1440 640, 1920 530 L 1920 1080 L 0 1080 Z" fill="#7FBF6A"/>
+  <path d="M 0 740 Q 960 680, 1920 750 L 1920 1080 L 0 1080 Z" fill="#F3D9A4"/>
+
+  <!-- Barn on right -->
+  <g id="barn" stroke="#3B2A20" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="1280" y="340" width="440" height="340" rx="16" fill="#E63946"/>
+    <path d="M 1230 355 L 1500 175 L 1770 355 Z" fill="#8B5A2B"/>
+    <rect x="1420" y="470" width="160" height="210" rx="10" fill="#FFFFFF"/>
+    <path d="M 1420 470 L 1580 680 M 1580 470 L 1420 680" fill="none"/>
+    <rect x="1460" y="265" width="80" height="80" rx="12" fill="#BDE7FF"/>
+  </g>
+
+  <!-- Wooden fence across midground -->
+  <g id="fence" stroke="#3B2A20" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="120" y="560" width="1080" height="28" rx="10" fill="#FFFFFF"/>
+    <rect x="120" y="625" width="1080" height="28" rx="10" fill="#FFFFFF"/>
+    <rect x="180" y="520" width="38" height="175" rx="10" fill="#FFFFFF"/>
+    <rect x="420" y="520" width="38" height="175" rx="10" fill="#FFFFFF"/>
+    <rect x="660" y="520" width="38" height="175" rx="10" fill="#FFFFFF"/>
+    <rect x="900" y="520" width="38" height="175" rx="10" fill="#FFFFFF"/>
+    <rect x="1140" y="520" width="38" height="175" rx="10" fill="#FFFFFF"/>
+  </g>
+
+  <!-- Hay bales -->
+  <g id="hay" stroke="#3B2A20" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="160" y="740" width="170" height="105" rx="24" fill="#FFD60A"/>
+    <rect x="350" y="755" width="160" height="95" rx="24" fill="#FFD60A"/>
+    <path d="M 185 768 L 235 768 M 250 790 L 305 790 M 180 815 L 230 815 M 375 782 L 425 782 M 440 805 L 490 805 M 380 828 L 430 828" fill="none" stroke="#C49A45" stroke-width="5"/>
+    <path d="M 215 740 L 215 845 M 275 740 L 275 845 M 400 755 L 400 850 M 460 755 L 460 850" fill="none" stroke="#8B5A2B" stroke-width="6"/>
+  </g>
+</svg>

@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3072 1024" width="3072" height="1024">
+  <!-- Sheet: nature (6x2, 3072x1024) -->
+
+  <!-- 1. circle (col 0, row 0) -->
+  <g id="circle" transform="translate(0, 0)" stroke="#3B2A20" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="256" cy="256" r="184" fill="#E63946"/>
+  </g>
+
+  <!-- 2. square (col 1, row 0) -->
+  <g id="square" transform="translate(512, 0)" stroke="#3B2A20" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="76" y="76" width="360" height="360" rx="28" fill="#1D6FE0"/>
+  </g>
+
+  <!-- 3. triangle (col 2, row 0) -->
+  <g id="triangle" transform="translate(1024, 0)" stroke="#3B2A20" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 256 64 L 444 416 C 452 432, 442 444, 424 444 L 88 444 C 70 444, 60 432, 68 416 Z" fill="#2DB34A"/>
+  </g>
+
+  <!-- 4. sun (smiling) (col 3, row 0) -->
+  <g id="sun" transform="translate(1536, 0)" stroke="#3B2A20" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="#FF8C1A" stroke-width="18">
+      <line x1="256" y1="44" x2="256" y2="86"/>
+      <line x1="256" y1="426" x2="256" y2="468"/>
+      <line x1="44" y1="256" x2="86" y2="256"/>
+      <line x1="426" y1="256" x2="468" y2="256"/>
+      <line x1="106" y1="106" x2="136" y2="136"/>
+      <line x1="376" y1="376" x2="406" y2="406"/>
+      <line x1="406" y1="106" x2="376" y2="136"/>
+      <line x1="136" y1="376" x2="106" y2="406"/>
+    </g>
+    <circle cx="256" cy="256" r="134" fill="#FFD60A"/>
+    <circle cx="206" cy="236" r="16" fill="#FFFFFF"/>
+    <circle cx="204" cy="236" r="9" fill="#222222" stroke="none"/>
+    <circle cx="201" cy="232" r="3.5" fill="#FFFFFF" stroke="none"/>
+    <circle cx="306" cy="236" r="16" fill="#FFFFFF"/>
+    <circle cx="304" cy="236" r="9" fill="#222222" stroke="none"/>
+    <circle cx="301" cy="232" r="3.5" fill="#FFFFFF" stroke="none"/>
+    <ellipse cx="182" cy="272" rx="14" ry="9" fill="#FF6FB5" opacity="0.5" stroke="none"/>
+    <ellipse cx="330" cy="272" rx="14" ry="9" fill="#FF6FB5" opacity="0.5" stroke="none"/>
+    <path d="M 218 286 Q 256 318, 294 286" fill="none"/>
+  </g>
+
+  <!-- 5. moon (crescent, smiling) (col 4, row 0) -->
+  <g id="moon" transform="translate(2048, 0)" stroke="#3B2A20" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 328 74 C 192 52, 86 154, 86 256 C 86 358, 192 460, 328 438 C 236 404, 198 336, 198 256 C 198 176, 236 108, 328 74 Z" fill="#FFD60A"/>
+    <circle cx="146" cy="228" r="14" fill="#FFFFFF"/>
+    <circle cx="143" cy="228" r="8" fill="#222222" stroke="none"/>
+    <circle cx="140" cy="224" r="3" fill="#FFFFFF" stroke="none"/>
+    <path d="M 128 274 Q 146 292, 168 276" fill="none"/>
+  </g>
+
+  <!-- 6. star (col 5, row 0) -->
+  <g id="star" transform="translate(2560, 0)" stroke="#3B2A20" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 256 54 L 314 176 L 448 194 L 350 288 L 374 422 L 256 358 L 138 422 L 162 288 L 64 194 L 198 176 Z" fill="#FFD60A"/>
+  </g>
+
+  <!-- 7. cloud (col 0, row 1) -->
+  <g id="cloud" transform="translate(0, 512)" stroke="#3B2A20" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 116 356 C 64 356, 48 286, 94 256 C 86 196, 146 156, 198 184 C 224 126, 326 132, 344 196 C 408 188, 456 244, 434 298 C 452 332, 424 356, 386 356 Z" fill="#FFFFFF"/>
+  </g>
+
+  <!-- 8. palm_tree (col 1, row 1) -->
+  <g id="palm_tree" transform="translate(512, 512)" stroke="#3B2A20" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 244 468 C 234 364, 246 266, 266 196 L 296 204 C 282 276, 276 368, 294 468 Z" fill="#8B5A2B"/>
+    <path d="M 276 196 C 216 146, 126 164, 86 226 C 146 214, 214 204, 276 196 Z" fill="#7FBF6A"/>
+    <path d="M 276 196 C 226 106, 146 84, 106 116 C 166 132, 224 156, 276 196 Z" fill="#2DB34A"/>
+    <path d="M 276 196 C 266 106, 326 64, 376 84 C 336 116, 304 152, 276 196 Z" fill="#2DB34A"/>
+    <path d="M 276 196 C 336 146, 408 164, 436 224 C 386 208, 326 202, 276 196 Z" fill="#7FBF6A"/>
+    <circle cx="254" cy="212" r="18" fill="#8B5A2B"/>
+    <circle cx="292" cy="212" r="18" fill="#8B5A2B"/>
+  </g>
+
+  <!-- 9. flower (col 2, row 1) -->
+  <g id="flower" transform="translate(1024, 512)" stroke="#3B2A20" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 256 244 L 256 468" fill="none" stroke="#2DB34A" stroke-width="18"/>
+    <path d="M 256 384 C 194 344, 156 364, 166 406 C 198 416, 236 404, 256 384 Z" fill="#2DB34A"/>
+    <path d="M 256 356 C 318 316, 356 336, 346 378 C 314 388, 276 376, 256 356 Z" fill="#2DB34A"/>
+    <circle cx="256" cy="116" r="54" fill="#FF6FB5"/>
+    <circle cx="332" cy="176" r="54" fill="#FF6FB5"/>
+    <circle cx="304" cy="264" r="54" fill="#FF6FB5"/>
+    <circle cx="208" cy="264" r="54" fill="#FF6FB5"/>
+    <circle cx="180" cy="176" r="54" fill="#FF6FB5"/>
+    <circle cx="256" cy="196" r="46" fill="#FFD60A"/>
+  </g>
+
+  <!-- 10. bubble (transparent circle with highlight, stroke only + light fill opacity 0.25) (col 3, row 1) -->
+  <g id="bubble" transform="translate(1536, 512)" stroke="#3B2A20" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="256" cy="256" r="176" fill="#BDE7FF" fill-opacity="0.25"/>
+    <ellipse cx="184" cy="174" rx="34" ry="54" transform="rotate(-35 184 174)" fill="#FFFFFF" stroke="none"/>
+    <circle cx="146" cy="244" r="14" fill="#FFFFFF" stroke="none"/>
+  </g>
+
+  <!-- 11. sparkle (col 4, row 1) -->
+  <g id="sparkle" transform="translate(2048, 512)" stroke="#3B2A20" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 256 56 C 272 184, 328 240, 456 256 C 328 272, 272 328, 256 456 C 240 328, 184 272, 56 256 C 184 240, 240 184, 256 56 Z" fill="#FFD60A"/>
+    <circle cx="386" cy="116" r="22" fill="#FFD60A"/>
+    <circle cx="126" cy="396" r="18" fill="#FFD60A"/>
+  </g>
+
+  <!-- 12. hand_pointer (big friendly cartoon hand, index finger out, pointing left) (col 5, row 1) -->
+  <g id="hand_pointer" transform="translate(2560, 512)" stroke="#3B2A20" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 416 204 C 446 204, 464 236, 464 284 C 464 344, 424 386, 356 386 L 236 386 C 204 386, 186 356, 204 334 C 186 322, 186 286, 214 276 L 86 276 C 54 276, 54 224, 86 224 L 226 224 L 216 174 C 210 144, 246 134, 266 164 L 296 204 Z" fill="#E8C48A"/>
+    <ellipse cx="326" cy="296" rx="44" ry="34" fill="#F2D7A8" stroke="none"/>
+  </g>
+</svg>

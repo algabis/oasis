@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Coloring Page: coloring_apple (1024x1024) | Outlines only, closed #FFFFFF regions -->
+  <g id="coloring_apple" stroke="#3B2A20" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="#FFFFFF">
+    <g id="region_stem">
+      <path d="M 496 310 C 496 212, 532 146, 588 140 L 604 176 C 564 186, 540 232, 536 310 Z"/>
+    </g>
+    <g id="region_leaf">
+      <path d="M 512 248 C 432 148, 304 168, 304 252 C 368 292, 456 288, 512 248 Z"/>
+    </g>
+    <g id="region_body">
+      <path d="M 512 328 C 408 256, 204 304, 204 536 C 204 768, 348 892, 452 892 C 488 892, 500 872, 512 872 C 524 872, 536 892, 572 892 C 676 892, 820 768, 820 536 C 820 304, 616 256, 512 328 Z"/>
+    </g>
+  </g>
+</svg>

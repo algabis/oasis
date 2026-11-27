@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Coloring Page: coloring_cow (1024x1024) | Outlines only, closed #FFFFFF regions -->
+  <g id="coloring_cow" stroke="#3B2A20" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="#FFFFFF">
+    <g id="region_leg_3">
+      <rect x="688" y="680" width="64" height="212" rx="28"/>
+    </g>
+    <g id="region_leg_1">
+      <rect x="436" y="680" width="64" height="212" rx="28"/>
+    </g>
+    <g id="region_tail">
+      <path d="M 852 488 C 916 500, 932 608, 904 676 C 884 712, 916 740, 888 740 C 864 740, 868 684, 880 656 C 896 600, 884 524, 844 516 Z"/>
+    </g>
+    <g id="region_body">
+      <path d="M 590 716 C 594 770, 664 770, 668 716 Z"/>
+      <path d="M 368 476 C 368 380, 856 380, 856 556 C 856 696, 740 728, 596 728 C 444 728, 356 668, 356 536 Z"/>
+    </g>
+    <g id="region_spot_1">
+      <path d="M 520 440 C 584 436, 628 486, 600 540 C 570 596, 488 584, 490 524 C 492 476, 492 444, 520 440 Z"/>
+    </g>
+    <g id="region_spot_2">
+      <ellipse cx="744" cy="552" rx="68" ry="52"/>
+    </g>
+    <g id="region_leg_4">
+      <rect x="744" y="692" width="68" height="220" rx="30"/>
+    </g>
+    <g id="region_leg_2">
+      <rect x="384" y="692" width="68" height="220" rx="30"/>
+    </g>
+    <g id="region_head">
+      <path d="M 214 266 C 186 226, 192 192, 222 180 C 226 206, 240 232, 262 250 Z"/>
+      <path d="M 336 250 C 360 222, 384 208, 408 214 C 398 238, 380 258, 356 272 Z"/>
+      <ellipse cx="148" cy="300" rx="46" ry="22" transform="rotate(-24 148 300)"/>
+      <ellipse cx="428" cy="292" rx="46" ry="22" transform="rotate(24 428 292)"/>
+      <path d="M 156 372 C 148 252, 280 204, 384 252 C 448 284, 448 404, 380 464 C 312 520, 184 504, 148 428 Z"/>
+      <ellipse cx="232" cy="428" rx="88" ry="56"/>
+      <circle cx="212" cy="328" r="24"/>
+      <circle cx="206" cy="328" r="10" fill="#3B2A20" stroke="none"/>
+      <circle cx="304" cy="332" r="26"/>
+      <circle cx="298" cy="332" r="11" fill="#3B2A20" stroke="none"/>
+      <path d="M 196 456 Q 232 480, 268 456" fill="none"/>
+    </g>
+  </g>
+</svg>

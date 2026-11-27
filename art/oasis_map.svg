@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <!-- Scene: oasis_map (1920x1080, no transparency) -->
+  <defs>
+    <linearGradient id="sky_grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8FD4FF"/>
+      <stop offset="100%" stop-color="#BDE7FF"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Sky & Sand -->
+  <rect x="0" y="0" width="1920" height="240" fill="url(#sky_grad)"/>
+  <path d="M 0 210 Q 480 150, 960 200 Q 1440 250, 1920 185 L 1920 1080 L 0 1080 Z" fill="#F3D9A4"/>
+  <!-- Soft oasis water pool & grass -->
+  <ellipse cx="960" cy="590" rx="440" ry="180" fill="#7FBF6A" stroke="#3B2A20" stroke-width="6"/>
+  <ellipse cx="1250" cy="548" rx="104" ry="46" fill="#1D6FE0" stroke="#3B2A20" stroke-width="6"/>
+  <!-- Connecting sandy paths -->
+  <path d="M 960 540 L 420 270 M 960 540 L 960 250 M 960 540 L 1520 270 M 960 540 L 384 884 M 960 540 L 960 850 M 960 540 L 1520 820" fill="none" stroke="#E8C48A" stroke-width="34" stroke-linecap="round"/>
+
+  <!-- Center: Bedouin tent (home) -->
+  <g id="spot_home" stroke="#3B2A20" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 790 560 L 850 430 L 1070 430 L 1130 560 Z" fill="#8B5A2B"/>
+    <path d="M 850 430 L 960 390 L 1070 430 Z" fill="#E63946"/>
+    <path d="M 885 560 L 910 475 L 1010 475 L 1035 560 Z" fill="#3B2A20"/>
+    <rect x="830" y="450" width="260" height="22" rx="10" fill="#FFFFFF"/>
+    <rect x="880" y="450" width="40" height="22" fill="#E63946"/>
+    <rect x="980" y="450" width="40" height="22" fill="#E63946"/>
+  </g>
+
+  <!-- Left Top: Apple tree (120px margin safe) -->
+  <g id="spot_apple_tree" stroke="#3B2A20" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="345" y="255" width="38" height="95" rx="12" fill="#8B5A2B"/>
+    <circle cx="364" cy="205" r="82" fill="#2DB34A"/>
+    <circle cx="310" cy="225" r="56" fill="#2DB34A"/>
+    <circle cx="418" cy="225" r="56" fill="#2DB34A"/>
+    <circle cx="330" cy="185" r="18" fill="#E63946"/>
+    <circle cx="392" cy="215" r="18" fill="#E63946"/>
+    <circle cx="354" cy="242" r="18" fill="#E63946"/>
+  </g>
+
+  <!-- Center Top: Playground (sand play area) -->
+  <g id="spot_playground" stroke="#3B2A20" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="960" cy="265" rx="145" ry="52" fill="#E8C48A"/>
+    <path d="M 872 262 L 900 160 M 896 262 L 922 160" fill="none" stroke="#3B2A20" stroke-width="12"/>
+    <path d="M 872 262 L 900 160 M 896 262 L 922 160" fill="none" stroke="#FF8C1A" stroke-width="5"/>
+    <path d="M 882 232 L 904 232 M 890 200 L 912 200" fill="none" stroke="#3B2A20" stroke-width="5"/>
+    <rect x="892" y="150" width="54" height="14" rx="5" fill="#FF8C1A"/>
+    <path d="M 926 164 L 946 164 C 966 200, 990 236, 1024 250 L 1024 264 L 1004 264 C 976 246, 950 206, 926 176 Z" fill="#1D6FE0"/>
+    <circle cx="1045" cy="255" r="22" fill="#FFD60A"/>
+  </g>
+
+  <!-- Right Top: Farm (barn and fence) -->
+  <g id="spot_farm" stroke="#3B2A20" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="1450" y="210" width="160" height="120" rx="12" fill="#E63946"/>
+    <path d="M 1430 215 L 1530 140 L 1630 215 Z" fill="#8B5A2B"/>
+    <rect x="1500" y="255" width="60" height="75" rx="8" fill="#FFFFFF"/>
+    <path d="M 1500 255 L 1560 330 M 1560 255 L 1500 330" fill="none"/>
+    <!-- fence -->
+    <rect x="1365" y="280" width="90" height="14" rx="6" fill="#FFFFFF"/>
+    <rect x="1365" y="305" width="90" height="14" rx="6" fill="#FFFFFF"/>
+    <rect x="1375" y="265" width="16" height="65" rx="6" fill="#FFFFFF"/>
+    <rect x="1420" y="265" width="16" height="65" rx="6" fill="#FFFFFF"/>
+  </g>
+
+  <!-- Left Bottom: Palm tree with dates -->
+  <g id="spot_palm" stroke="#3B2A20" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 352 910 C 344 830, 354 760, 368 710 L 392 716 C 382 770, 378 835, 392 910 Z" fill="#8B5A2B"/>
+    <path d="M 378 712 C 324 670, 260 684, 232 732 C 282 722, 330 716, 378 712 Z" fill="#7FBF6A"/>
+    <path d="M 378 712 C 338 640, 276 626, 246 650 C 292 664, 338 684, 378 712 Z" fill="#2DB34A"/>
+    <path d="M 378 712 C 370 640, 418 612, 456 628 C 426 652, 400 680, 378 712 Z" fill="#2DB34A"/>
+    <path d="M 378 712 C 426 672, 480 686, 504 730 C 464 718, 418 714, 378 712 Z" fill="#7FBF6A"/>
+    <circle cx="362" cy="726" r="14" fill="#8B5A2B"/>
+    <circle cx="392" cy="726" r="14" fill="#8B5A2B"/>
+  </g>
+
+  <!-- Center Bottom: Paint tent (small striped tent with paint pots) -->
+  <g id="spot_paint_tent" stroke="#3B2A20" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 860 910 L 960 745 L 1060 910 Z" fill="#FFFFFF"/>
+    <path d="M 910 910 L 960 745 L 1010 910 Z" fill="#FF6FB5"/>
+    <path d="M 935 910 L 960 825 L 985 910 Z" fill="#3B2A20"/>
+    <!-- paint pots -->
+    <rect x="810" y="870" width="38" height="42" rx="8" fill="#1D6FE0"/>
+    <rect x="1072" y="870" width="38" height="42" rx="8" fill="#FFD60A"/>
+  </g>
+
+  <!-- Right Bottom: Rainbow -->
+  <g id="spot_rainbow" stroke="#3B2A20" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 1390 885 A 150 150 0 0 1 1690 885" fill="none" stroke="#E63946" stroke-width="24"/>
+    <path d="M 1414 885 A 126 126 0 0 1 1666 885" fill="none" stroke="#FF8C1A" stroke-width="24"/>
+    <path d="M 1438 885 A 102 102 0 0 1 1642 885" fill="none" stroke="#FFD60A" stroke-width="24"/>
+    <path d="M 1462 885 A 78 78 0 0 1 1618 885" fill="none" stroke="#2DB34A" stroke-width="24"/>
+    <path d="M 1486 885 A 54 54 0 0 1 1594 885" fill="none" stroke="#1D6FE0" stroke-width="24"/>
+    <circle cx="1395" cy="895" r="34" fill="#FFFFFF"/>
+    <circle cx="1435" cy="900" r="28" fill="#FFFFFF"/>
+    <circle cx="1685" cy="895" r="34" fill="#FFFFFF"/>
+    <circle cx="1645" cy="900" r="28" fill="#FFFFFF"/>
+  </g>
+</svg>

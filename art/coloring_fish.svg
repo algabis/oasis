@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Coloring Page: coloring_fish (1024x1024) | Outlines only, closed #FFFFFF regions -->
+  <g id="coloring_fish" stroke="#3B2A20" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="#FFFFFF">
+    <g id="region_tail">
+      <path d="M 716 512 L 912 368 C 936 456, 936 568, 912 656 Z"/>
+    </g>
+    <g id="region_fin_top">
+      <path d="M 440 330 C 470 212, 620 216, 640 372 Z"/>
+    </g>
+    <g id="region_fin_bottom">
+      <path d="M 488 684 C 508 748, 588 748, 608 684 Z"/>
+    </g>
+    <g id="region_body">
+      <ellipse cx="468" cy="512" rx="292" ry="204"/>
+    </g>
+    <g id="region_stripe_1">
+      <path d="M 452 309 C 508 400, 508 624, 452 715 L 504 714 C 560 624, 560 400, 504 310 Z"/>
+    </g>
+    <g id="region_stripe_2">
+      <path d="M 580 324 C 636 410, 636 614, 580 700 L 632 681 C 684 610, 684 414, 632 343 Z"/>
+    </g>
+    <g id="region_head">
+      <path d="M 312 338 C 220 380, 176 444, 176 512 C 176 580, 220 644, 312 686 C 340 580, 340 444, 312 338 Z"/>
+      <circle cx="272" cy="444" r="36"/>
+      <circle cx="264" cy="444" r="16" fill="#3B2A20" stroke="none"/>
+      <path d="M 192 548 Q 228 584, 268 552" fill="none"/>
+    </g>
+  </g>
+</svg>

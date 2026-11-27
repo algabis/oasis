@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2560 1024" width="2560" height="1024">
+  <!-- Sheet: clothes (5x2, 2560x1024) | Each item is drawn in the SAME cell coordinates as dressup.svg boy_base/girl_base,
+       so placing the item at the base's cell origin dresses the toddler exactly (no extra anchor offsets). -->
+  <defs>
+    <pattern id="shemagh_check" patternUnits="userSpaceOnUse" width="24" height="24">
+      <rect width="24" height="24" fill="#FFFFFF"/>
+      <rect x="0" y="0" width="12" height="12" fill="#E63946"/>
+      <rect x="12" y="12" width="12" height="12" fill="#E63946"/>
+    </pattern>
+  </defs>
+
+  <!-- 1. thobe (white, long sleeves, ankle length) (col 0, row 0) -->
+  <g id="thobe" transform="translate(0, 0)" stroke="#3B2A20" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 226 206 C 238 220, 274 220, 286 206 L 322 218 L 374 262 L 356 294 L 326 270 L 332 442 C 332 454, 180 454, 180 442 L 186 270 L 156 294 L 138 262 L 190 218 Z" fill="#FFFFFF"/>
+    <path d="M 224 200 C 238 216, 274 216, 288 200 L 290 214 C 274 230, 238 230, 222 214 Z" fill="#FFFFFF"/>
+    <path d="M 256 222 L 256 290" fill="none"/>
+    <circle cx="256" cy="244" r="4" fill="#3B2A20" stroke="none"/>
+    <circle cx="256" cy="268" r="4" fill="#3B2A20" stroke="none"/>
+  </g>
+
+  <!-- 2. ghutra (white) (col 1, row 0) -->
+  <g id="ghutra" transform="translate(512, 0)" stroke="#3B2A20" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 174 140 C 164 30, 348 30, 338 140 L 358 256 C 336 270, 312 262, 306 244 L 316 152 C 316 98, 196 98, 196 152 L 206 244 C 200 262, 176 270, 154 256 Z" fill="#FFFFFF"/>
+    <path d="M 190 92 Q 256 64, 322 92" fill="none"/>
+  </g>
+
+  <!-- 3. shemagh (red-white check) (col 2, row 0) -->
+  <g id="shemagh" transform="translate(1024, 0)" stroke="#3B2A20" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 174 140 C 164 30, 348 30, 338 140 L 358 256 C 336 270, 312 262, 306 244 L 316 152 C 316 98, 196 98, 196 152 L 206 244 C 200 262, 176 270, 154 256 Z" fill="url(#shemagh_check)"/>
+    <path d="M 190 92 Q 256 64, 322 92" fill="none"/>
+  </g>
+
+  <!-- 4. agal (black double cord, sits on the ghutra) (col 3, row 0) -->
+  <g id="agal" transform="translate(1536, 0)" stroke="#3B2A20" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="256" cy="80" rx="80" ry="16" fill="none" stroke="#222222" stroke-width="16"/>
+    <ellipse cx="256" cy="80" rx="80" ry="16" fill="none" stroke="#3B2A20" stroke-width="4"/>
+    <ellipse cx="256" cy="98" rx="84" ry="17" fill="none" stroke="#222222" stroke-width="16"/>
+    <ellipse cx="256" cy="98" rx="84" ry="17" fill="none" stroke="#3B2A20" stroke-width="4"/>
+  </g>
+
+  <!-- 5. taqiyah (white cap) (col 4, row 0) -->
+  <g id="taqiyah" transform="translate(2048, 0)" stroke="#3B2A20" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 194 108 C 194 52, 318 52, 318 108 C 300 100, 212 100, 194 108 Z" fill="#FFFFFF"/>
+    <path d="M 198 98 Q 256 86, 314 98" fill="none"/>
+    <circle cx="226" cy="80" r="4" fill="#BDE7FF" stroke="none"/>
+    <circle cx="256" cy="72" r="4" fill="#BDE7FF" stroke="none"/>
+    <circle cx="286" cy="80" r="4" fill="#BDE7FF" stroke="none"/>
+  </g>
+
+  <!-- 6. daraa (girl's dress, colorful) (col 0, row 1) -->
+  <g id="daraa" transform="translate(0, 512)" stroke="#3B2A20" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 226 206 C 238 220, 274 220, 286 206 L 322 218 L 354 244 L 336 270 L 322 260 L 348 400 C 302 418, 210 418, 164 400 L 190 260 L 176 270 L 158 244 L 190 218 Z" fill="#FF6FB5"/>
+    <path d="M 170 370 Q 256 388, 342 370 L 347 396 Q 256 414, 165 396 Z" fill="#FFD60A"/>
+    <path d="M 232 222 L 280 222 L 272 248 L 240 248 Z" fill="#8E44AD"/>
+  </g>
+
+  <!-- 7. sheila (black scarf around the face) (col 1, row 1) -->
+  <g id="sheila" transform="translate(512, 512)" stroke="#3B2A20" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 256 50 C 160 50, 166 160, 170 224 C 172 256, 186 272, 214 280 L 298 280 C 326 272, 340 256, 342 224 C 346 160, 352 50, 256 50 Z M 196 140 A 60 66 0 1 0 316 140 A 60 66 0 1 0 196 140 Z" fill="#222222" fill-rule="evenodd"/>
+  </g>
+
+  <!-- 8. tshirt (col 2, row 1) -->
+  <g id="tshirt" transform="translate(1024, 512)" stroke="#3B2A20" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 226 206 C 238 220, 274 220, 286 206 L 322 218 L 358 250 L 336 276 L 322 264 L 324 338 L 188 338 L 190 264 L 176 276 L 154 250 L 190 218 Z" fill="#1D6FE0"/>
+    <circle cx="256" cy="276" r="24" fill="#FFD60A"/>
+  </g>
+
+  <!-- 9. trousers (col 3, row 1) -->
+  <g id="trousers" transform="translate(1536, 512)" stroke="#3B2A20" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 186 318 L 326 318 L 318 448 L 266 448 L 256 362 L 246 448 L 194 448 Z" fill="#8B5A2B"/>
+    <rect x="186" y="316" width="140" height="22" rx="8" fill="#6F441F"/>
+  </g>
+
+  <!-- 10. shoes (pair) (col 4, row 1) -->
+  <g id="shoes" transform="translate(2048, 512)" stroke="#3B2A20" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <!-- left shoe -->
+    <path d="M 186 458 C 186 432, 246 432, 246 458 C 246 470, 186 470, 186 458 Z" fill="#E63946"/>
+    <rect x="184" y="460" width="64" height="12" rx="6" fill="#FFFFFF"/>
+    <!-- right shoe -->
+    <path d="M 266 458 C 266 432, 326 432, 326 458 C 326 470, 266 470, 266 458 Z" fill="#E63946"/>
+    <rect x="264" y="460" width="64" height="12" rx="6" fill="#FFFFFF"/>
+  </g>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <!-- Scene: scene_playground (1920x1080, no transparency) | Forked road: road_main, road_left, road_right -->
+  <defs>
+    <linearGradient id="sky_grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8FD4FF"/>
+      <stop offset="100%" stop-color="#BDE7FF"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="0" y="0" width="1920" height="540" fill="url(#sky_grad)"/>
+  <circle cx="1640" cy="160" r="72" fill="#FFD60A" stroke="#3B2A20" stroke-width="6"/>
+  <path d="M 0 510 Q 960 470, 1920 520 L 1920 1080 L 0 1080 Z" fill="#F3D9A4"/>
+  <ellipse cx="960" cy="590" rx="580" ry="90" fill="#7FBF6A"/>
+
+  <!-- Play slide & swing in background -->
+  <g id="playground_props" stroke="#3B2A20" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 312 548 L 372 336 M 360 548 L 412 336" fill="none" stroke="#3B2A20" stroke-width="20"/>
+    <path d="M 312 548 L 372 336 M 360 548 L 412 336" fill="none" stroke="#FF8C1A" stroke-width="9"/>
+    <path d="M 328 500 L 372 500 M 340 455 L 384 455 M 352 410 L 396 410 M 364 368 L 406 368" fill="none" stroke="#3B2A20" stroke-width="8"/>
+    <rect x="362" y="322" width="112" height="22" rx="8" fill="#FF8C1A"/>
+    <path d="M 440 344 L 474 344 C 520 420, 560 500, 624 528 L 626 552 L 588 552 C 530 516, 486 436, 440 364 Z" fill="#1D6FE0"/>
+    <path d="M 456 344 C 500 420, 546 500, 610 540" fill="none" stroke="#BDE7FF" stroke-width="6"/>
+    <path d="M 1360 540 L 1440 340 L 1590 340 L 1670 540" fill="none" stroke="#E63946" stroke-width="14"/>
+    <line x1="1488" y1="340" x2="1488" y2="480" stroke="#3B2A20" stroke-width="6"/>
+    <line x1="1542" y1="340" x2="1542" y2="480" stroke="#3B2A20" stroke-width="6"/>
+    <rect x="1475" y="475" width="80" height="22" rx="10" fill="#FFD60A"/>
+  </g>
+
+  <!-- Forking road -->
+  <g id="road_left" stroke="#3B2A20" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 860 760 C 780 650, 560 610, 420 560 L 540 550 C 680 590, 880 630, 960 740 Z" fill="#E8C48A"/>
+  </g>
+  <g id="road_right" stroke="#3B2A20" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 1060 760 C 1140 650, 1360 610, 1500 560 L 1380 550 C 1240 590, 1040 630, 960 740 Z" fill="#E8C48A"/>
+  </g>
+  <g id="road_main" stroke="#3B2A20" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 790 1080 L 860 740 L 1060 740 L 1130 1080 Z" fill="#E8C48A"/>
+  </g>
+</svg>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <!-- Scene: scene_night_oasis (1920x1080, no transparency) -->
+  <defs>
+    <linearGradient id="night_sky_grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#14234B"/>
+      <stop offset="100%" stop-color="#284B8C"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="0" y="0" width="1920" height="600" fill="url(#night_sky_grad)"/>
+  <!-- Moon & Stars -->
+  <g id="night_sky" stroke="#3B2A20" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 1590 110 C 1510 100, 1450 165, 1450 225 C 1450 285, 1510 350, 1590 340 C 1535 315, 1515 270, 1515 225 C 1515 180, 1535 135, 1590 110 Z" fill="#FFD60A"/>
+    <circle cx="320" cy="140" r="10" fill="#FFD60A" stroke="none"/>
+    <circle cx="560" cy="210" r="8" fill="#FFFFFF" stroke="none"/>
+    <circle cx="820" cy="110" r="11" fill="#FFD60A" stroke="none"/>
+    <circle cx="1140" cy="175" r="9" fill="#FFFFFF" stroke="none"/>
+    <circle cx="1330" cy="95" r="8" fill="#FFD60A" stroke="none"/>
+    <circle cx="1760" cy="240" r="10" fill="#FFFFFF" stroke="none"/>
+  </g>
+
+  <!-- Night sand & oasis -->
+  <path d="M 0 540 Q 480 480, 960 540 Q 1440 600, 1920 520 L 1920 1080 L 0 1080 Z" fill="#C4A672"/>
+  <ellipse cx="960" cy="780" rx="460" ry="150" fill="#4E7A45" stroke="#3B2A20" stroke-width="6"/>
+  <ellipse cx="1262" cy="808" rx="108" ry="44" fill="#184C9E" stroke="#3B2A20" stroke-width="6"/>
+
+  <!-- Bedouin tent at night -->
+  <g id="spot_home" stroke="#3B2A20" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 770 740 L 800 650 C 830 628, 862 622, 886 640 C 916 598, 1004 598, 1034 640 C 1058 622, 1090 628, 1120 650 L 1150 740 Z" fill="#6F441F"/>
+    <path d="M 792 676 C 860 660, 1060 660, 1128 676 L 1134 696 C 1060 680, 860 680, 786 696 Z" fill="#A62B36"/>
+    <path d="M 898 740 L 914 672 L 1006 672 L 1022 740 Z" fill="#FFD60A"/>
+    <path d="M 960 672 L 960 740" fill="none"/>
+  </g>
+
+  <!-- Palm silhouette -->
+  <g id="spot_palm" stroke="#3B2A20" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 380 760 C 370 640, 385 520, 410 430 L 440 438 C 420 530, 415 645, 430 760 Z" fill="#6F441F"/>
+    <path d="M 420 435 C 340 375, 240 395, 200 460 C 275 440, 345 435, 420 435 Z" fill="#4E7A45"/>
+    <path d="M 420 435 C 360 335, 270 320, 230 355 C 295 375, 360 400, 420 435 Z" fill="#3D6335"/>
+    <path d="M 420 435 C 410 335, 480 295, 535 320 C 495 355, 455 395, 420 435 Z" fill="#3D6335"/>
+    <path d="M 420 435 C 490 375, 580 395, 620 460 C 555 440, 485 435, 420 435 Z" fill="#4E7A45"/>
+  </g>
+</svg>
