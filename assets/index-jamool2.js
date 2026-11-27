@@ -5114,8 +5114,7 @@ var zt = class e {
   constructor(e, t, n) {
     ((this.dev = t), (this.quiet = n), (this.clips = e), (this.script = xe()));
     let r = document.createElement(`audio`);
-    this.prefer =
-      r.canPlayType(`audio/ogg; codecs="vorbis"`) === `` ? `mp3` : `ogg`;
+    this.prefer = `mp3`;
   }
   static async load(t, n) {
     let r = { clips: [] };
