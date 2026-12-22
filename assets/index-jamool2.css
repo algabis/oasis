@@ -88,3 +88,9 @@ label,button,select{font:inherit;margin:4px}
 #overlay .unlock{background:#fff3d6;border:4px solid var(--ink);border-radius:20px;padding:14px 16px;margin:12px 0}
 #overlay button.go{background:#3cb35a;color:#fff;font-size:1.2em;min-height:60px;padding:8px 26px}
 #overlay button.go:disabled{background:#9bd3a8}
+
+/* ---------- Skills in the parent corner ---------- */
+.skill{display:grid;grid-template-columns:9.5em 1fr 8em;gap:2px 12px;align-items:center;margin:12px 0}
+.skill .bar{height:16px;background:#fff;border:3px solid var(--ink);border-radius:10px;overflow:hidden}
+.skill .bar i{display:block;height:100%;background:#3cb35a}
+.skill small{grid-column:1/-1;opacity:.75}

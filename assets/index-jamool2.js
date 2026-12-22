@@ -1067,6 +1067,16 @@ var S = class {
         a.gain.exponentialRampToValueAtTime(1e-4, this.ctx.currentTime + t),
         i.stop(this.ctx.currentTime + t + 0.02));
     }
+    note(f) {
+      if (!this.ctx) return;
+      let t = this.ctx.currentTime;
+      for (let [m, v, d] of [[1, 0.16, 1.1], [4, 0.04, 0.35], [2, 0.03, 0.6]]) {
+        let o = this.ctx.createOscillator(),
+          g = this.ctx.createGain();
+        ((o.type = `sine`), (o.frequency.value = f * m), g.gain.setValueAtTime(1e-4, t), g.gain.exponentialRampToValueAtTime(Math.max(2e-4, v * this.volume), t + 0.008), g.gain.exponentialRampToValueAtTime(1e-4, t + d));
+        (o.connect(g), g.connect(this.ctx.destination), o.start(t), o.stop(t + d + 0.05));
+      }
+    }
     glide(e, t, n) {
       if (!this.ctx) return;
       let r = this.ctx.createOscillator(),
@@ -1335,8 +1345,8 @@ function R(e, t, n, r, i, a) {
       (d += 1));
   }
   if (d === 0 && e.textures.exists(t)) {
-    let n = e.add.image(0, 0, t).setDisplaySize(i, i);
-    (a && n.setTint(a), o.add(n));
+    let n = e.add.image(0, 0, t);
+    (n.setScale(i / Math.max(n.width, n.height)), a && n.setTint(a), o.add(n));
   } else if (d > 0 && !c) {
     for (let t of l)
       e.tweens.add({
@@ -2146,68 +2156,13 @@ function we(e) {
   );
 }
 var Te = [
-    {
-      id: `farm`,
-      spot: `spot_farm`,
-      nav: `nav_farm_01`,
-      activities: [`farm`, `family`, `body`],
-      coplay: `After the farm, point at a real animal in his picture book and say its name.`,
-      followUp: `Find the cow in a picture book together.`,
-    },
-    {
-      id: `rainbow`,
-      spot: `spot_rainbow`,
-      nav: `nav_colors_01`,
-      activities: [`colors`, `color-sort`],
-      coplay: `Point at a real red thing in the room.`,
-      followUp: `Name one red thing at home.`,
-    },
-    {
-      id: `paint`,
-      spot: `spot_paint_tent`,
-      nav: `nav_paint_01`,
-      activities: [`paint`],
-      coplay: `Let him pick any color. Name what he made, even a purple cow.`,
-      followUp: `Hang the drawing where he can see it.`,
-    },
-    {
-      id: `palm`,
-      spot: `spot_palm`,
-      nav: `nav_palms_01`,
-      activities: [`count`],
-      coplay: `Count two real dates at dinner, slowly.`,
-      followUp: `Count real dates together, up to three.`,
-    },
-    {
-      id: `apple`,
-      spot: `spot_apple_tree`,
-      nav: `nav_tree_01`,
-      activities: [`more-less`, `give`],
-      coplay: `Put one more apple on a plate and say it got more.`,
-      followUp: `Show one apple, then add one, at the table.`,
-    },
-    {
-      id: `play`,
-      spot: `spot_playground`,
-      nav: `nav_play_01`,
-      activities: [
-        `bubbles`,
-        `feed`,
-        `road`,
-        `peek`,
-        `puzzle`,
-        `dress`,
-        `feelings`,
-        `actions`,
-        `safety`,
-        `shapes`,
-        `sizes`,
-        `daynight`,
-        `position`,
-      ],
-      coplay: `On the road game, sit on his left or right and say the word with the voice.`,
-      followUp: `Walk to the right together and name it.`,
-    },
+    { id: `farm`, spot: `spot_farm`, nav: `nav_farm_01`, activities: [`farm`, `feed`, `family`, `body`, `actions`, `shadow`], ar: `المزرعة`, coplay: `بعد المزرعة، أشّروا على حيوان في كتابه وسمّوه.`, followUp: `دوّروا البقرة في كتاب مصوّر سوا.` },
+    { id: `rainbow`, spot: `spot_rainbow`, nav: `nav_colors_01`, activities: [`colors`, `color-sort`, `shapes`, `pattern`], ar: `قوس قزح`, coplay: `أشّروا على شي أحمر حقيقي في الغرفة.`, followUp: `سمّوا شي أحمر واحد في البيت.` },
+    { id: `paint`, spot: `spot_paint_tent`, nav: `nav_paint_01`, activities: [`paint`, `trace`], ar: `خيمة الرسم`, coplay: `خلّوه يختار أي لون، وسمّوا اللي رسمه حتى لو بقرة بنفسجية.`, followUp: `علّقوا الرسمة في مكان يشوفه.` },
+    { id: `palm`, spot: `spot_palm`, nav: `nav_palms_01`, activities: [`count`, `sizes`, `tower`], ar: `النخلة`, coplay: `عدّوا تمرتين حقيقية وقت العشا، ببطء.`, followUp: `عدّوا تمر حقيقي سوا لين ثلاث.` },
+    { id: `apple`, spot: `spot_apple_tree`, nav: `nav_tree_01`, activities: [`more-less`, `give`], ar: `شجرة التفاح`, coplay: `حطّوا تفاحة زيادة في الصحن وقولوا: زادت!`, followUp: `تفاحة وحدة، وبعدها زيدوا وحدة، على السفرة.` },
+    { id: `play`, spot: `spot_playground`, nav: `greet_ready_01`, activities: [`bubbles`, `music`, `memory`, `puzzle`, `peek`, `road`, `position`], ar: `الملعب`, coplay: `في لعبة الطريق، اجلسوا عن يمينه أو يساره وقولوا الكلمة مع الصوت.`, followUp: `امشوا يمين سوا وسمّوها.` },
+    { id: `home`, spot: `spot_home`, nav: `nav_tent_01`, activities: [`dress`, `feelings`, `daynight`, `safety`], ar: `الخيمة`, coplay: `اسألوه: أنت مبسوط ولا زعلان؟ وقولوا له إحساسكم.`, followUp: `خلّوه يلبس حذاءه لحاله اليوم.` },
   ],
   Ee = [
     `red`,
@@ -2409,13 +2364,13 @@ var Te = [
       `farm`,
       `none`,
     ),
-    Z(`apple`, `food`, `apple_red`, `num_how_02`, `تفاحة`, `food`),
-    Z(`banana`, `food`, `banana`, `color_yellow`, `موزة`, `food`),
-    Z(`orange`, `food`, `orange_fruit`, `color_orange`, `برتقالة`, `food`),
-    Z(`grapes`, `food`, `grapes`, `color_purple`, `عنب`, `food`),
-    Z(`date`, `food`, `date`, `num_how_01`, `تمرة`, `food`),
-    Z(`rice`, `food`, `rice_bowl`, `color_white`, `رز`, `food`),
-    Z(`laban`, `food`, `laban_cup`, `color_white`, `لبن`, `food`),
+    Z(`apple`, `food`, `apple_red`, `tpl_this_apple`, `تفاحة`, `food`),
+    Z(`banana`, `food`, `banana`, `tpl_this_banana`, `موزة`, `food`),
+    Z(`orange`, `food`, `orange_fruit`, `tpl_this_orange`, `برتقالة`, `food`),
+    Z(`grapes`, `food`, `grapes`, `tpl_this_grapes`, `عنب`, `food`),
+    Z(`date`, `food`, `date`, `tpl_this_date`, `تمرة`, `food`),
+    Z(`rice`, `food`, `rice_bowl`, `tpl_this_rice`, `رز`, `food`),
+    Z(`laban`, `food`, `laban_cup`, `tpl_this_laban`, `لبن`, `food`),
     Z(`spoon`, `food`, `spoon`, `thing_spoon`, `ملعقة`, `thing`),
     Z(`ball`, `things`, `ball`, `thing_ball`, `كورة`, `thing`),
     Z(`car`, `things`, `car`, `thing_car`, `سيارة`, `thing`),
@@ -2439,16 +2394,16 @@ var Te = [
     Z(`sister`, `family`, `sister`, `fam_sister`, `أخت`, `family`),
     Z(`grandpa`, `family`, `grandpa`, `fam_grandpa`, `جدّي`, `family`),
     Z(`grandma`, `family`, `grandma`, `fam_grandma`, `جدّتي`, `family`),
-    Z(`boy`, `dressup`, `boy_base`, `fam_brother`, `ولد`, `family`),
-    Z(`girl`, `dressup`, `girl_base`, `fam_sister`, `بنت`, `family`),
+    Z(`boy`, `dressup`, `boy_base`, `tpl_this_boy`, `ولد`, `family`),
+    Z(`girl`, `dressup`, `girl_base`, `tpl_this_girl`, `بنت`, `family`),
     Z(`sun`, `nature`, `sun`, `day_sun`, `شمس`, `day`),
     Z(`moon`, `nature`, `moon`, `day_moon`, `قمر`, `day`),
     Z(`stars`, `nature`, `star`, `day_stars`, `نجوم`, `day`),
-    Z(`palm`, `nature`, `palm_tree`, `nav_palms_01`, `نخلة`, `nature`),
-    Z(`tea`, `things`, `tea_pot`, `safe_hot`, `شاي`, `safe`),
-    Z(`house`, `things`, `house`, `pos_in`, `بيت`, `nature`),
-    Z(`tent`, `nature`, `tent`, `nav_tent_01`, `خيمة`, `nature`),
-    Z(`flower`, `nature`, `flower`, `color_pink`, `وردة`, `nature`),
+    Z(`palm`, `nature`, `palm_tree`, `tpl_this_palm`, `نخلة`, `nature`),
+    Z(`tea`, `things`, `tea_pot`, `tpl_this_tea`, `شاي`, `safe`),
+    Z(`house`, `things`, `house`, `tpl_this_house`, `بيت`, `nature`),
+    Z(`tent`, `nature`, `tent`, `tpl_this_tent`, `خيمة`, `nature`),
+    Z(`flower`, `nature`, `flower`, `tpl_this_flower`, `وردة`, `nature`),
   ],
   ke = new Map(Oe.map((e) => [e.key, e]));
 function Ae(e) {
@@ -2460,6 +2415,7 @@ function je(e) {
 }
 function Me(e) {
   let t = ft(e.level);
+  if ([`memory`, `shadow`, `color-sort`, `pattern`, `tower`, `trace`, `music`, `position`].includes(e.activity)) return Jmake(e, t);
   switch (e.activity) {
     case `farm`:
       return Ie(e, t);
@@ -2663,7 +2619,7 @@ function Le(e, t) {
 }
 function Re(e, t) {
   let n = [`eye`, `ear`, `nose`, `mouth`, `head`, `tummy`, `leg`, `hand`],
-    r = n[e.trialIndex % n.length] ?? `eye`,
+    r = n[(e.trialIndex + e.offset) % n.length] ?? `eye`,
     i = X(
       `body`,
       `parts`,
@@ -2746,7 +2702,7 @@ function Ve(e, t) {
       `coloring_thobe.svg`,
       `coloring_car.svg`,
     ],
-    r = n[e.trialIndex % n.length] ?? `coloring_apple.svg`,
+    r = n[(e.trialIndex + e.offset) % n.length] ?? `coloring_apple.svg`,
     i =
       t <= 1
         ? [`red`, `blue`, `yellow`, `green`, `orange`, `pink`]
@@ -2930,13 +2886,14 @@ function Ke(e, t) {
       [`laban`, `baby_goat`, `do_drag_01`],
       [`spoon`, `camel`, `thing_spoon_feed_01`],
     ],
-    r = n[e.trialIndex % n.length] ?? n[0],
+    r = n[(e.trialIndex + e.offset) % n.length] ?? n[0],
     i = ct(r[0]),
     a = ct(r[1]),
     o = [{ id: a.key, art: Ae(a.key), accept: a.key, x: 420, y: 360 }];
   {
     let e = ct(a.key === `sheep` ? `horse` : `sheep`);
     o.push({ id: e.key, art: Ae(e.key), accept: e.key, x: 760, y: 360 });
+    Math.random() < 0.5 && ((o[0].x = 760), (o[1].x = 420));
   }
   return X(
     `feed`,
@@ -3038,7 +2995,7 @@ function Xe(e, t) {
         ],
       },
       {
-        figure: `jamool`,
+        figure: `boy`,
         pieces: [
           { art: `clothes/thobe`, slot: `body`, line: `wear_thobe_white_01` },
           { art: `clothes/shemagh`, slot: `head`, line: `wear_shmagh_col_01` },
@@ -3056,7 +3013,7 @@ function Xe(e, t) {
       `dress`,
       `dress`,
       i.map((e) => a(e.art)),
-      i.map((e) => e.line),
+      [],
       i[0]?.slot ?? `head`,
       [],
       [],
@@ -3075,7 +3032,7 @@ function Ze(e, t) {
       [
         {
           id: `jamool`,
-          art: `mascot/jammoul_idle`,
+          art: `mascot/jammoul_sad`,
           accept: `jamool`,
           x: 460,
           y: 380,
@@ -3113,8 +3070,8 @@ function Ze(e, t) {
     `tap`,
     [
       r === `happy` || r === `sad`
-        ? `feel_which_01`
-        : (W(`where`, r)[0] ?? `feel_which_01`),
+        ? `feel_${r}`
+        : `feel_${r}`,
     ],
     [`feel_${r}`],
     r,
@@ -3124,7 +3081,7 @@ function Ze(e, t) {
 }
 function Qe(e, t) {
   let n = [`jump`, `run`, `walk`, `sit`, `eat`, `sleep`],
-    r = n[Math.min(n.length - 1, t - 1)] ?? `jump`,
+    r = n[(e.trialIndex + e.offset) % Math.min(n.length, t + 2)] ?? `jump`,
     i = ut(
       Oe.filter((e) => e.category === `animal` && e.sheet !== `missing`).slice(
         0,
@@ -3139,10 +3096,9 @@ function Qe(e, t) {
     `actions`,
     `tap`,
     [
-      r === `jump` ? `act_watch_01` : r === `run` ? `act_which_01` : `act_${r}`,
-      `act_you_01`,
+      r === `run` ? `act_which_01` : `act_${r}`,
     ],
-    [`act_${r}`, a.wordId],
+    [r === `jump` ? `act_you_01` : `act_${r}`],
     a.key,
     i,
     [],
@@ -3360,6 +3316,12 @@ var pt = [
     `sizes`,
     `daynight`,
     `position`,
+    `memory`,
+    `shadow`,
+    `pattern`,
+    `tower`,
+    `trace`,
+    `music`,
   ],
   mt = {
     farm: `المزرعة`,
@@ -3384,6 +3346,12 @@ var pt = [
     sizes: `كبير وصغير`,
     daynight: `ليل ونهار`,
     position: `فوق وتحت`,
+    memory: `الذاكرة`,
+    shadow: `الظلال`,
+    pattern: `وش بعده؟`,
+    tower: `البرج`,
+    trace: `الكتابة`,
+    music: `الموسيقى`,
   };
 function ht(e) {
   switch (e) {
@@ -3410,6 +3378,8 @@ function _t(e) {
 }
 var vt = 3877408;
 function yt(e, t, n, r) {
+  let J3 = { memory: JMemory, match: JMatch, pattern: JPattern, tower: JTower, trace: JTrace, music: JMusic, place: JPlace, dress: JDress }[t.mechanic];
+  if (J3) return new J3(e, t, n, r);
   switch (t.mechanic) {
     case `tap`:
     case `sizes`:
@@ -3498,20 +3468,12 @@ var bt = class {
               : [240, 480, 720];
       e.forEach((e, n) => {
         let r = t[n] ?? 460,
-          i = (this.nodes.push(Jcard(this.scene, r, 400, 222)), Mt(this.scene, e, r, 400, 188));
+          i = (this.nodes.push(Jcard(this.scene, r, 400, 222)), this.trial.activity === `feelings` ? Jface(this.scene, e.art, r, 400, 180) : Mt(this.scene, e, r, 400, 188));
         if (
           (this.keep(i, e.key, r, 400, 120),
           this.trial.activity === `actions` && e.key === this.trial.target)
         ) {
-          let e = this.trial.note === `jump` || this.trial.note === `run`;
-          this.scene.tweens.add({
-            targets: i,
-            y: e ? 340 : 400,
-            angle: this.trial.note === `sit` ? -12 : 0,
-            duration: this.trial.note === `run` ? 280 : 520,
-            yoyo: !0,
-            repeat: -1,
-          });
+          Jact(this.scene, i, this.trial.note, r, (t) => this.nodes.push(t));
         }
       });
     }
@@ -3549,23 +3511,23 @@ var bt = class {
       let e = this.scene.textures.exists(`mascot/jammoul_idle`)
         ? this.scene.add
             .image(460, 390, `mascot/jammoul_idle`)
-            .setDisplaySize(460, 460)
+            .setScale(1.08)
         : this.scene.add.circle(460, 390, 180, 0xe2a15a);
       this.nodes.push(e);
       let t = {
-          eye: { x: 360, y: 300 },
-          ear: { x: 400, y: 250 },
-          nose: { x: 300, y: 340 },
-          mouth: { x: 330, y: 360 },
-          head: { x: 380, y: 300 },
-          tummy: { x: 520, y: 400 },
-          leg: { x: 430, y: 520 },
-          hand: { x: 430, y: 500 },
+          eye: { x: 322, y: 248 },
+          ear: { x: 384, y: 214 },
+          nose: { x: 268, y: 278 },
+          mouth: { x: 300, y: 310 },
+          head: { x: 340, y: 236 },
+          tummy: { x: 498, y: 440 },
+          leg: { x: 572, y: 543 },
+          hand: { x: 410, y: 543 },
         },
         n =
           this.level <= 1
             ? [this.trial.target]
-            : [`eye`, `ear`, `nose`, `mouth`, `head`, `tummy`, `leg`];
+            : [`eye`, `ear`, `nose`, `mouth`, `head`, `tummy`, `leg`, `hand`].filter((e) => e === this.trial.target || ![[`leg`, `hand`], [`eye`, `head`], [`nose`, `head`], [`mouth`, `head`], [`ear`, `head`]].some((t) => t.includes(e) && t.includes(this.trial.target)));
       for (let e of n) {
         let n = t[e];
         if (!n) continue;
@@ -3585,6 +3547,8 @@ var bt = class {
       for (let r of this.spots) {
         if (this.help >= 2 && r.key !== this.trial.target) continue;
         let i = l.default.Math.Distance.Between(e.x, e.y, r.x, r.y);
+        // small neighbouring parts: a near miss counts for the child
+        this.trial.mechanic === `parts` && r.key === this.trial.target && (i *= 0.7);
         de(i, r.r, t) &&
           (!n || i < n.distance) &&
           (n = { key: r.key, distance: i, r: r.r });
@@ -3761,7 +3725,7 @@ var bt = class {
         for (let n of t.slots) {
           let t =
             n.art && e.textures.exists(n.art)
-              ? e.add.image(n.x, n.y, n.art).setDisplaySize(180, 180)
+              ? Jimg(e, n.art, n.x, n.y, 210)
               : (() => {
                   let t = e.add.container(n.x, n.y).setDepth(-1);
                   return (
@@ -3783,7 +3747,7 @@ var bt = class {
     }
     focus() {
       let e =
-        this.trial.slots.find((e) => e.accept === this.trial.target) ??
+        this.trial.slots.find((e) => e.accept === this.trial.target || e.accept === je(this.trial.target)?.home) ??
         this.trial.slots[0];
       return e
         ? { x: e.x, y: e.y }
@@ -4594,6 +4558,20 @@ var bt = class {
     }
   },
   Dt = class {
+    async intro() {
+      await new Promise((e) => setTimeout(e, 400));
+      if (this.dead) return;
+      let e = this.scene,
+        t = this.nodes.filter((e) => e.getData?.(`hidden`));
+      for (let n of t) (e.tweens.add({ targets: n, y: 200, duration: 260 }), e.tweens.add({ targets: n.getData(`hidden`), scale: 1, duration: 260 }));
+      await new Promise((e) => setTimeout(e, 2200));
+      if (this.dead) return;
+      for (let n of t) (e.tweens.add({ targets: n, y: 360, duration: 300 }), e.tweens.add({ targets: n.getData(`hidden`), scale: 0.01, duration: 300 }));
+      await new Promise((e) => setTimeout(e, 340));
+      this.ready = !0;
+    }
+    ready = !1;
+    dead = !1;
     scene;
     trial;
     nodes = [];
@@ -4619,7 +4597,7 @@ var bt = class {
           this.nodes.push(a, o));
       });
       let i = (r) => {
-        if (n.accepting())
+        if (n.accepting() && this.ready)
           for (let i of this.nodes) {
             if (
               !(i instanceof l.default.GameObjects.Image) &&
@@ -4630,9 +4608,11 @@ var bt = class {
             if (!a || l.default.Math.Distance.Between(r.x, r.y, i.x, i.y) > 100)
               continue;
             let o = i.getData(`hidden`);
-            (e.tweens.add({ targets: i, y: i.y - 160, duration: 240 }),
-              e.tweens.add({ targets: o, scale: 1, duration: 240 }),
-              a === t.target ? n.succeed() : n.miss(a));
+            if (e.tweens.isTweening(i)) return;
+            let c = a !== t.target;
+            (e.tweens.add({ targets: i, y: 200, duration: 240, yoyo: c, hold: c ? 1100 : 0 }),
+              e.tweens.add({ targets: o, scale: 1, duration: 240, yoyo: c, hold: c ? 1100 : 0 }),
+              c ? n.miss(a) : n.succeed());
             return;
           }
       };
@@ -4654,7 +4634,7 @@ var bt = class {
       e && (await Rt(this.scene, { y: e.y }, { y: e.y - 10 }, 120));
     }
     destroy() {
-      this.off?.();
+      ((this.dead = !0), this.off?.());
       for (let e of this.nodes) e.destroy();
     }
   },
@@ -4973,7 +4953,7 @@ var bt = class {
           ? e.add.image(180, 450, `things/car`).setDisplaySize(140, 80)
           : e.add.rectangle(180, 450, 120, 60, 1932530)),
           this.nodes.push(t, this.car),
-          e.tweens.add({ targets: this.car, x: 760, duration: 6e3 }));
+          e.tweens.add({ targets: this.car, x: 640, duration: 6e3 }));
       } else {
         let t = e.textures.exists(`things/tea_pot`)
           ? e.add.image(360, 400, `things/tea_pot`).setDisplaySize(160, 160)
@@ -4989,7 +4969,8 @@ var bt = class {
         }),
           this.nodes.push(t, n));
       }
-      let r = e.add.circle(820, 430, 70, 0xffffff, 0.01);
+      let r = Jstop(e, 820, 430, 92);
+      (JRM || e.tweens.add({ targets: r, scale: 1.07, duration: 650, yoyo: !0, repeat: -1, ease: `Sine.easeInOut` }));
       (r.setData(`key`, `wait`), this.nodes.push(r));
       let i = (r) => {
         n.accepting() &&
@@ -5092,7 +5073,7 @@ function Lt(e, t, n, r, i, a) {
   return t === `square`
     ? e.add.rectangle(n, r, i * 2, i * 2, o).setStrokeStyle(8, vt)
     : t === `triangle`
-      ? e.add.triangle(n, r, i, 2 * i, 2 * i, 0, 0, 0, o).setStrokeStyle(8, vt)
+      ? e.add.triangle(n, r, 0, 2 * i, 2 * i, 2 * i, i, 0, o).setStrokeStyle(8, vt)
       : e.add.circle(n, r, i, o).setStrokeStyle(8, vt);
 }
 function Rt(e, t, n, r) {
@@ -5136,8 +5117,11 @@ var zt = class e {
   setRecordings(e, t) {
     ((this.recordings = e), (this.allowRecording = t));
   }
-  async playFirst(e) {
+  async playFirst(e, inSeq = !1) {
+    inSeq || (this.seqId = (this.seqId ?? 0) + 1);
+    let me = (this.lineId = (this.lineId ?? 0) + 1);
     for (let t of e) {
+      if (me !== this.lineId) return;
       let e = this.recordings[t];
       if (e && this.allowRecording(t) && (await this.playUrl(e, null))) return;
       let n = H(t, this.clips, this.prefer, this.script),
@@ -5155,11 +5139,15 @@ var zt = class e {
     let t = (this.seqId = (this.seqId ?? 0) + 1);
     for (let n of e) {
       if (this.seqId !== t) return;
-      (this.clips.has(n) || this.recordings[n]) && (await this.playFirst([n]));
+      (this.clips.has(n) || this.recordings[n]) && (await this.playFirst([n], !0));
     }
   }
   stop() {
-    ((this.seqId = (this.seqId ?? 0) + 1), (this.current &&= (this.current.pause(), null)));
+    ((this.seqId = (this.seqId ?? 0) + 1), (this.lineId = (this.lineId ?? 0) + 1), this.hush());
+  }
+  hush() {
+    let e = this.currentDone;
+    ((this.currentDone = null), (this.current &&= (this.current.pause(), null)), e?.(!0));
   }
   async tryClip(e, t) {
     if (await this.playUrl(`./audio/${t}`, e.duration)) return !0;
@@ -5167,7 +5155,7 @@ var zt = class e {
     return n ? this.playUrl(`./audio/${n}`, e.duration) : !1;
   }
   playUrl(e, t) {
-    this.stop();
+    this.hush();
     let n = new Audio(e);
     return (
       (n.volume = this.volume),
@@ -5175,9 +5163,9 @@ var zt = class e {
       new Promise((e) => {
         let r = !1,
           i = (t) => {
-            r || ((r = !0), this.current === n && (this.current = null), e(t));
+            r || ((r = !0), this.current === n && ((this.current = null), (this.currentDone = null)), e(t));
           };
-        ((n.onended = () => i(!0)), (n.onerror = () => i(!1)));
+        ((this.currentDone = i), (n.onended = () => i(!0)), (n.onerror = () => i(!1)));
         let a = Math.min(12e3, Math.max(1500, ((t ?? 3) + 0.8) * 1e3));
         (window.setTimeout(() => i(!0), a), n.play().catch(() => i(!1)));
       })
@@ -5406,6 +5394,7 @@ function dn(e, t) {
       sessions: [],
       drawings: [],
       visits: {},
+      skills: {},
       recordings: {},
     };
   if (!e || typeof e != `object`) return r;
@@ -5431,6 +5420,7 @@ function dn(e, t) {
     sessions: Array.isArray(i.sessions) ? i.sessions.slice(-40) : [],
     drawings: Array.isArray(i.drawings) ? i.drawings.slice(-24) : [],
     visits: i.visits ?? {},
+    skills: i.skills ?? {},
     recordings: i.recordings ?? {},
   };
 }
@@ -5808,6 +5798,7 @@ function Bn(e, t) {
       return e;
     })()),
     r.append(Vn()),
+    r.append(JskillPanel()),
     r.append(Hn()),
     r.append(Un()),
     r.append(Wn()),
@@ -5850,7 +5841,7 @@ function Vn() {
 }
 function Hn() {
   let e = $(`div`, `block`);
-  e.append($(`h2`, ``, `المهارات`));
+  e.append($(`h2`, ``, `الكلمات والعناصر`));
   let t = Q(),
     n = 0,
     r = 0,
@@ -5863,7 +5854,7 @@ function Hn() {
       : o.independent + o.helped > 0
         ? (r += 1)
         : (i += 1),
-      a.push(`${e}: تلميح ${t}، مستقل ${o.independent}، بمساعدة ${o.helped}`));
+      a.push(`${ke.get(e)?.ar ?? mt[e] ?? be(we(e)) ?? e}: تلميح ${t}، مستقل ${o.independent}، بمساعدة ${o.helped}`));
   }
   e.append($(`p`, ``, `يعرفه: ${n}. يتعلّمه: ${r}. جديد: ${i}.`));
   let o = $(`ul`, `log`);
@@ -5952,7 +5943,7 @@ function Gn() {
       i.addEventListener(`change`, () => {
         On({ places: { ...Q().settings.places, [n.id]: i.checked } });
       }),
-      r.append(i, document.createTextNode(` ${n.id}`)),
+      r.append(i, document.createTextNode(` ${n.ar}`)),
       t.append(r));
   }
   return t;
@@ -6094,7 +6085,7 @@ function Yn() {
 function Xn() {
   let e = $(`div`, `block`);
   e.append($(`h2`, ``, `نلعب سوا`));
-  for (let t of Te) e.append($(`p`, ``, `${t.id}: ${t.coplay}`));
+  for (let t of Te) e.append($(`p`, ``, `${t.ar}: ${t.coplay}`));
   return e;
 }
 function Zn() {
@@ -6531,6 +6522,962 @@ function Jparent(e, x, y, cb) {
     c
   );
 }
+// ===== v3: new skill games, activity picker, skill tracking =====
+// Every new game uses only voice clips that already exist in audio/.
+function Jshuf(a) {
+  a = [...a];
+  for (let i = a.length - 1; i > 0; i -= 1) {
+    let j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function Jimg(e, key, x, y, size) {
+  // whole picture, fitted in a box without stretching
+  let k = e.textures.exists(key) ? key : `nature/sparkle`,
+    t = e.add.image(x, y, k);
+  return t.setScale(size / Math.max(t.width, t.height));
+}
+function Jdist(a, b) {
+  return Math.hypot(a.x - b.x, a.y - b.y);
+}
+function Jprogress(e) {
+  // the child is busy doing it right: restart the hint clock
+  e.hint && (e.hint = { ...e.hint, elapsedMs: 0 });
+}
+function Jspread(n, i, gap, cx = 500) {
+  return cx + (i - (n - 1) / 2) * gap;
+}
+function Jsay(key) {
+  return ke.has(key) ? [...W(`this`, key), ke.get(key).wordId] : [`color_${key}`];
+}
+function Jbead(e, x, y, r, color) {
+  let g = e.add.graphics({ x, y });
+  g.fillStyle(0x000000, 0.14).fillCircle(4, 8, r);
+  g.fillStyle(It(color), 1).fillCircle(0, 0, r);
+  g.lineStyle(6, JINK, 1).strokeCircle(0, 0, r);
+  g.fillStyle(0xffffff, 0.45).fillEllipse(-r * 0.32, -r * 0.4, r * 0.5, r * 0.32);
+  return g;
+}
+function Jtoken(e, key, x, y, size) {
+  return ke.has(key) ? Jimg(e, Ae(key), x, y, size) : Jbead(e, x, y, size * 0.42, key);
+}
+var JModeBase = class {
+  nodes = [];
+  offs = [];
+  dead = !1;
+  help = 0;
+  constructor(e, t, n, r) {
+    ((this.scene = e), (this.trial = t), (this.level = n), (this.hooks = r));
+  }
+  keep(n) {
+    return (this.nodes.push(n), n);
+  }
+  on(ev, fn) {
+    (this.scene.input.on(ev, fn), this.offs.push(() => this.scene.input.off(ev, fn)));
+  }
+  wait(ms) {
+    return new Promise((r) => setTimeout(r, ms));
+  }
+  applyHelp(e) {
+    this.help = e;
+  }
+  async demo() {}
+  destroy() {
+    this.dead = !0;
+    for (let e of this.offs) e();
+    for (let e of this.nodes) (this.scene.tweens?.killTweensOf(e), e?.destroy?.());
+  }
+  // one-finger dragging with a generous grab area; extra fingers are ignored
+  dragging(pieces, radius, drop) {
+    let cur = null,
+      id = -1,
+      end = (p) => {
+        if (!cur || p.id !== id) return;
+        let t = cur;
+        ((cur = null), t.node.setDepth(5), drop(t));
+      };
+    this.on(`pointerdown`, (p) => {
+      if (cur || !this.hooks.accepting()) return;
+      let best = pieces.filter((t) => !t.done).map((t) => ({ t, d: Jdist(p, t.node) })).filter((t) => t.d < radius).sort((a, b) => a.d - b.d)[0];
+      best && ((cur = best.t), (id = p.id), this.scene.tweens.killTweensOf(cur.node), cur.node.setDepth(9));
+    });
+    this.on(`pointermove`, (p) => {
+      cur && p.id === id && p.isDown && (cur.node.setPosition(p.x, p.y), Jprogress(this.scene));
+    });
+    (this.on(`pointerup`, end), this.on(`pointerupoutside`, end));
+  }
+  home(t) {
+    this.scene.tweens.add({ targets: t.node, x: t.hx, y: t.hy, duration: 260, ease: `Back.easeOut` });
+  }
+  pulse(n, by = 1.15) {
+    this.scene.tweens.add({ targets: n, scaleX: n.scaleX * by, scaleY: n.scaleY * by, duration: 130, yoyo: !0 });
+  }
+};
+
+// ---- Memory pairs: working memory + naming ----
+var JMemory = class extends JModeBase {
+  cards = [];
+  open = [];
+  lock = !0;
+  constructor(e, t, n, r) {
+    super(e, t, n, r);
+    let keys = Jshuf([...t.choices, ...t.choices]),
+      cols = keys.length === 4 ? 2 : keys.length === 6 ? 3 : 4,
+      s = 196;
+    keys.forEach((c, i) => {
+      let x = Jspread(cols, i % cols, s + 18, 520),
+        y = 290 + Math.floor(i / cols) * (s + 22),
+        node = this.keep(e.add.container(x, y)),
+        face = e.add.container(0, 0),
+        back = e.add.graphics();
+      face.add([Jcard(e, 0, 0, s), Jimg(e, c.art, 0, 0, s * 0.68)]);
+      (back.fillStyle(0x000000, 0.14).fillRoundedRect(-s / 2 + 4, -s / 2 + 10, s, s, 34),
+        back.fillStyle(0xb3202c, 1).fillRoundedRect(-s / 2, -s / 2, s, s, 34),
+        back.lineStyle(7, JINK, 1).strokeRoundedRect(-s / 2, -s / 2, s, s, 34),
+        back.lineStyle(5, 0xf4e3c1, 1).strokeRoundedRect(-s / 2 + 13, -s / 2 + 13, s - 26, s - 26, 24),
+        back.fillStyle(0x1f1a17, 1).fillTriangle(-52, 0, 0, -52, 52, 0).fillTriangle(-52, 0, 0, 52, 52, 0),
+        back.fillStyle(0xffc93c, 1).fillTriangle(-28, 0, 0, -28, 28, 0).fillTriangle(-28, 0, 0, 28, 28, 0));
+      node.add([face, back]);
+      face.setVisible(!1);
+      this.cards.push({ key: c.key, x, y, node, face, back, up: !1, done: !1 });
+    });
+    this.on(`pointerdown`, (p) => {
+      if (this.lock || !r.accepting()) return;
+      let c = this.cards.find((c) => !c.up && Math.abs(p.x - c.x) < s / 2 + 8 && Math.abs(p.y - c.y) < s / 2 + 8);
+      c && this.pick(c);
+    });
+  }
+  flip(c, up) {
+    c.up = up;
+    this.scene.tweens.add({
+      targets: c.node,
+      scaleX: 0,
+      duration: 110,
+      onComplete: () => {
+        if (this.dead) return;
+        (c.face.setVisible(up), c.back.setVisible(!up), this.scene.tweens.add({ targets: c.node, scaleX: 1, duration: 130 }));
+      },
+    });
+  }
+  async peek(ms) {
+    this.lock = !0;
+    let hid = this.cards.filter((c) => !c.up);
+    for (let c of hid) this.flip(c, !0);
+    await this.wait(ms);
+    if (this.dead) return;
+    for (let c of hid) this.flip(c, !1);
+    (await this.wait(260), (this.lock = !1));
+  }
+  async intro() {
+    // everyone gets a first look, shorter as the level goes up
+    (await this.wait(250), this.dead || (await this.peek([3200, 2600, 2400, 2000, 1500][this.level - 1] ?? 2400)));
+  }
+  async pick(c) {
+    (this.flip(c, !0), this.open.push(c), Jprogress(this.scene));
+    if (this.open.length < 2) {
+      this.hooks.say(Jsay(c.key));
+      return;
+    }
+    this.lock = !0;
+    let [a, b] = this.open;
+    this.open = [];
+    if (a.key === b.key) {
+      ((a.done = b.done = !0), Q().sfx.flourish());
+      await this.wait(260);
+      if (this.dead) return;
+      for (let t of [a, b]) this.scene.tweens.add({ targets: t.node, angle: { from: -6, to: 6 }, duration: 110, yoyo: !0, repeat: 1, onComplete: () => t.node.setAngle(0) });
+      if (this.cards.every((t) => t.done)) return (await this.hooks.say(Jsay(b.key)), this.dead || this.hooks.succeed());
+      (this.hooks.say(Jsay(b.key)), (this.lock = !1));
+      return;
+    }
+    // not a pair is part of the game, never counted as a mistake
+    (this.hooks.say(Jsay(b.key)), await this.wait(1500));
+    if (this.dead) return;
+    (this.flip(a, !1), this.flip(b, !1), await this.wait(260), (this.lock = !1));
+  }
+  focus() {
+    let o = this.open[0],
+      c = o ? this.cards.find((c) => c !== o && c.key === o.key) : this.cards.find((c) => !c.done);
+    return c ? { x: c.x, y: c.y } : null;
+  }
+  async demo() {
+    this.lock || (await this.peek(1800));
+  }
+};
+
+// ---- Drag each thing to where it belongs (shadows, colour baskets) ----
+var JMatch = class extends JModeBase {
+  pieces = [];
+  spots = [];
+  constructor(e, t, n, r) {
+    super(e, t, n, r);
+    let m = t.match,
+      shadow = m.kind === `shadow`,
+      gap = Math.min(230, 800 / m.targets.length + 20),
+      ts = shadow ? 180 : 210;
+    Jshuf(m.targets).forEach((k, i, all) => {
+      let x = Jspread(all.length, i, shadow ? gap : 280),
+        node;
+      if (shadow) {
+        this.keep(Jpanel(e, x, 280, ts + 24, ts + 24));
+        node = Jimg(e, Ae(k), x, 280, ts * 0.86).setTintFill(0x5b4636).setAlpha(0.75);
+      } else {
+        // woven basket painted in its colour
+        node = e.add.graphics({ x, y: 545 });
+        (node.fillStyle(0x000000, 0.14).fillEllipse(4, 74, 220, 40),
+          node.fillStyle(It(k), 1).fillRoundedRect(-105, -60, 210, 135, { tl: 14, tr: 14, bl: 50, br: 50 }),
+          node.lineStyle(7, JINK, 1).strokeRoundedRect(-105, -60, 210, 135, { tl: 14, tr: 14, bl: 50, br: 50 }),
+          node.lineStyle(5, 0xffffff, 0.4).lineBetween(-88, -8, 88, -8).lineBetween(-78, 26, 78, 26),
+          node.fillStyle(It(k), 1).fillEllipse(0, -60, 226, 46),
+          node.lineStyle(7, JINK, 1).strokeEllipse(0, -60, 226, 46),
+          node.fillStyle(0x000000, 0.22).fillEllipse(0, -58, 186, 28));
+      }
+      (this.keep(node), this.spots.push({ key: k, x, y: shadow ? 280 : 500, node, n: 0 }));
+    });
+    let ps = Jshuf(m.pieces),
+      pg = Math.min(190, 860 / ps.length),
+      size = ps.length > 5 ? 118 : 142;
+    ps.forEach((p, i) => {
+      let hx = Jspread(ps.length, i, pg),
+        hy = shadow ? 590 : 250,
+        node = this.keep(Jtoken(e, p.key, hx, hy, shadow ? Math.min(ts * 0.86, pg - 6) : size).setDepth(5));
+      this.pieces.push({ ...p, node, hx, hy, done: !1 });
+    });
+    this.dragging(this.pieces, 105, (p) => {
+      let s = this.spots.map((s) => ({ s, d: Jdist(p.node, s) })).sort((a, b) => a.d - b.d)[0];
+      if (!s || s.d > (n <= 2 ? 165 : 135)) return this.home(p);
+      if (s.s.key !== p.accept) {
+        (this.home(p), r.miss(p.key));
+        return;
+      }
+      ((p.done = !0), Q().sfx.chime());
+      if (shadow) {
+        (p.node.setPosition(s.s.x, s.s.y), p.node.setScale(s.s.node.scaleX), s.s.node.setVisible(!1), this.pulse(p.node));
+      } else {
+        // drops into the basket, still visible above its rim
+        let k = s.s.n++;
+        (p.node.setDepth(3), e.tweens.add({ targets: p.node, x: s.s.x + [-46, 46, 0, 0][k % 4], y: s.s.y - 34, scaleX: p.node.scaleX * 0.62, scaleY: p.node.scaleY * 0.62, duration: 220 }));
+      }
+      let last = this.pieces.every((t) => t.done);
+      last
+        ? r.say(p.say).then(() => this.dead || r.succeed())
+        : r.say(p.say);
+    });
+  }
+  next() {
+    return this.pieces.find((t) => !t.done);
+  }
+  focus() {
+    let p = this.next(),
+      s = p && this.spots.find((s) => s.key === p.accept);
+    return s ? (this.help >= 3 && Math.floor(Date.now() / 1400) % 2 ? { x: p.node.x, y: p.node.y } : { x: s.x, y: s.y }) : null;
+  }
+  async demo() {
+    let p = this.next(),
+      s = p && this.spots.find((s) => s.key === p.accept);
+    s && (await Rt(this.scene, p.node, { x: s.x, y: s.y }, 700), await this.wait(350), this.dead || p.done || this.home(p));
+  }
+};
+
+// ---- Patterns: what comes next? (read right to left, like Arabic) ----
+var JPattern = class extends JModeBase {
+  spots = [];
+  ready = !1;
+  constructor(e, t, n, r) {
+    super(e, t, n, r);
+    let p = t.pattern,
+      N = p.row.length + 1;
+    ((this.gap = Math.min(150, 850 / N)), (this.size = this.gap * 0.86), (this.xAt = (i) => 510 + ((N - 1) / 2 - i) * this.gap));
+    this.keep(Jpanel(e, 510, 270, N * this.gap + 50, 190));
+    let q = this.keep(e.add.graphics({ x: this.xAt(N - 1), y: 270 }));
+    (q.fillStyle(0xffc93c, 0.35).fillRoundedRect(-this.gap / 2 + 6, -72, this.gap - 12, 144, 22), q.lineStyle(6, 0xe0a100, 1).strokeRoundedRect(-this.gap / 2 + 6, -72, this.gap - 12, 144, 22));
+    JRM || e.tweens.add({ targets: q, alpha: 0.45, duration: 700, yoyo: !0, repeat: -1 });
+    this.on(`pointerdown`, (pt) => {
+      if (!this.ready || !r.accepting()) return;
+      let s = this.spots.find((s) => Math.abs(pt.x - s.x) < 115 && Math.abs(pt.y - s.y) < 115);
+      if (!s || (this.help >= 2 && s.key !== t.target)) return;
+      if (s.key !== t.target) return r.miss(s.key);
+      this.ready = !1;
+      e.tweens.add({ targets: s.pic, x: this.xAt(N - 1), y: 270, duration: 380, ease: `Back.easeOut`, onComplete: () => this.dead || r.succeed() });
+      Q().sfx.chime();
+    });
+  }
+  async intro() {
+    let e = this.scene,
+      p = this.trial.pattern,
+      talk = e.trialIndex < 2;
+    for (let i = 0; i < p.row.length; i += 1) {
+      let t = this.keep(Jtoken(e, p.row[i], this.xAt(i), 270, this.size)),
+        sx = t.scaleX;
+      (t.setScale(0), e.tweens.add({ targets: t, scaleX: sx, scaleY: sx, duration: 220, ease: `Back.easeOut` }));
+      (Q().sfx.note(p.row[i] === p.row[0] ? 523 : p.row[i] === p.unit[p.unit.length - 1] ? 784 : 659), await (talk ? this.hooks.say(Jsay(p.row[i])) : this.wait(420)));
+      if (this.dead) return;
+    }
+    Jshuf(p.options).forEach((k, i, all) => {
+      let x = Jspread(all.length, i, 250, 510);
+      this.keep(Jcard(e, x, 540, 200));
+      let pic = this.keep(Jtoken(e, k, x, 540, 140).setDepth(5));
+      this.spots.push({ key: k, x, y: 540, node: pic, pic });
+    });
+    ((this.ready = !0), this.applyHelp(this.help));
+  }
+  applyHelp(e) {
+    this.help = e;
+    for (let s of this.spots) s.node.setAlpha(e >= 2 && s.key !== this.trial.target ? 0.3 : 1);
+  }
+  focus() {
+    return this.spots.find((s) => s.key === this.trial.target) ?? null;
+  }
+  async demo() {
+    let s = this.focus();
+    s && this.pulse(s.pic, 1.25);
+  }
+};
+
+// ---- Ring tower: biggest first (ordering by size) ----
+var JTower = class extends JModeBase {
+  pieces = [];
+  built = 0;
+  constructor(e, t, n, r) {
+    super(e, t, n, r);
+    let N = t.tower,
+      px = 270,
+      base = 640,
+      h = 74,
+      colors = [`red`, `orange`, `yellow`, `green`, `blue`];
+    ((this.px = px), (this.yAt = (i) => base - h / 2 - i * h));
+    let g = this.keep(e.add.graphics().setDepth(-2));
+    (g.fillStyle(0xc98a4a, 1).fillRoundedRect(px - 14, base - N * h - 50, 28, N * h + 50, 14),
+      g.lineStyle(6, JINK, 1).strokeRoundedRect(px - 14, base - N * h - 50, 28, N * h + 50, 14),
+      g.fillStyle(0xc98a4a, 1).fillRoundedRect(px - 170, base, 340, 34, 17),
+      g.lineStyle(7, JINK, 1).strokeRoundedRect(px - 170, base, 340, 34, 17));
+    let slots = Jshuf([...Array(N).keys()]);
+    slots.every((v, i) => v === i) && slots.reverse();
+    for (let i = 0; i < N; i += 1) {
+      let w = 300 - i * (190 / (N - 1)),
+        hy = 400 + (slots[i] - (N - 1) / 2) * 96,
+        node = this.keep(e.add.graphics({ x: 710, y: hy }).setDepth(5));
+      (node.fillStyle(0x000000, 0.13).fillRoundedRect(-w / 2 + 4, -h / 2 + 8, w, h, h / 2),
+        node.fillStyle(It(colors[i]), 1).fillRoundedRect(-w / 2, -h / 2, w, h, h / 2),
+        node.lineStyle(7, JINK, 1).strokeRoundedRect(-w / 2, -h / 2, w, h, h / 2),
+        node.fillStyle(0xffffff, 0.35).fillRoundedRect(-w / 2 + 22, -h / 2 + 12, w - 44, 13, 6));
+      this.pieces.push({ i, node, hx: 710, hy, done: !1 });
+    }
+    // grab by ring shape rather than by a circle: wide rings are easy to hold anywhere
+    this.dragging(this.pieces, 150, (p) => {
+      if (Math.abs(p.node.x - px) > 190 || p.node.y > base + 80) return this.home(p);
+      if (p.i !== this.built) {
+        (this.home(p), e.tweens.add({ targets: p.node, angle: { from: -5, to: 5 }, duration: 90, yoyo: !0, repeat: 2, onComplete: () => p.node.setAngle(0) }), r.miss(``));
+        return;
+      }
+      ((p.done = !0), (this.built += 1), Q().sfx.note([392, 440, 523, 587, 659][this.built - 1]));
+      e.tweens.add({ targets: p.node, x: px, y: this.yAt(p.i), duration: 240, ease: `Bounce.easeOut` });
+      (Jnum(e, px + 200, this.yAt(p.i), this.built, 64), this.applyHelp(this.help));
+      let said = r.say([`num_${this.built}`]);
+      this.built >= N && said.then(() => this.dead || r.succeed());
+    });
+  }
+  applyHelp(e) {
+    this.help = e;
+    for (let t of this.pieces) t.node.setAlpha(e >= 2 && !t.done && t.i !== this.built ? 0.4 : 1);
+  }
+  focus() {
+    let p = this.pieces[this.built];
+    return p ? { x: p.node.x, y: p.node.y } : null;
+  }
+  async demo() {
+    let p = this.pieces[this.built];
+    p && (await Rt(this.scene, p.node, { x: this.px, y: this.yAt(p.i) }, 700), await this.wait(350), this.dead || p.done || this.home(p));
+  }
+};
+
+function Jpen(e, x, y, r) {
+  let pts = [];
+  for (let i = 0; i < 10; i += 1) {
+    let a = -Math.PI / 2 + (i * Math.PI) / 5,
+      d = i % 2 ? r * 0.5 : r;
+    pts.push({ x: Math.cos(a) * d, y: Math.sin(a) * d });
+  }
+  return e.add.graphics({ x, y }).setDepth(6).fillStyle(0xffc93c, 1).fillPoints(pts, !0).lineStyle(5, JINK, 1).strokePoints(pts, !0, !0);
+}
+// ---- Tracing: lines, shapes, then Arabic numerals (pre-writing) ----
+// Each glyph is one continuous stroke in a 100x100 box; every inner list is a curve.
+var JGLYPH = {
+  line_v: [[[50, 8], [50, 92]]],
+  line_h: [[[92, 50], [8, 50]]],
+  wave: [[[94, 40], [78, 66], [62, 40], [46, 66], [30, 40], [8, 62]]],
+  circle: [[[50, 8], [20, 20], [8, 50], [20, 80], [50, 92], [80, 80], [92, 50], [80, 20], [50, 8]]],
+  square: [[[90, 10], [10, 10]], [[10, 10], [10, 90]], [[10, 90], [90, 90]], [[90, 90], [90, 10]]],
+  triangle: [[[50, 8], [8, 88]], [[8, 88], [92, 88]], [[92, 88], [50, 8]]],
+  1: [[[40, 8], [50, 45], [56, 92]]],
+  2: [[[80, 10], [74, 30], [52, 34], [30, 10]], [[30, 10], [38, 48], [44, 92]]],
+  3: [[[92, 10], [87, 28], [72, 30], [60, 12]], [[60, 12], [54, 30], [38, 32], [24, 10]], [[24, 10], [32, 48], [38, 92]]],
+  4: [[[70, 10], [44, 14], [36, 28], [62, 44]], [[62, 44], [32, 54], [28, 74], [46, 88], [76, 86]]],
+  5: [[[50, 8], [28, 32], [16, 62], [28, 85], [50, 92], [72, 85], [84, 62], [72, 32], [50, 8]]],
+};
+var JTrace = class extends JModeBase {
+  i = 0;
+  drag = -1;
+  done = !1;
+  constructor(e, t, n, r) {
+    super(e, t, n, r);
+    let k = t.trace,
+      V = l.default.Math.Vector2,
+      X0 = 290,
+      Y0 = 195,
+      S0 = 420,
+      w = (this.w = n <= 2 ? 74 : 60),
+      pts = [];
+    for (let seg of JGLYPH[k]) {
+      let c = new l.default.Curves.Spline(seg.map(([x, y]) => new V(X0 + (x / 100) * S0, Y0 + (y / 100) * S0)));
+      pts.push(...c.getSpacedPoints(Math.max(8, Math.round(c.getLength() / 8))));
+    }
+    this.pts = pts;
+    this.keep(Jpanel(e, 500, 405, 560, 560));
+    let g = this.keep(e.add.graphics().setDepth(-2));
+    for (let p of pts) g.fillStyle(0xd8bf98, 1).fillCircle(p.x, p.y, w / 2 + 5);
+    for (let p of pts) g.fillStyle(0xf9ecd2, 1).fillCircle(p.x, p.y, w / 2);
+    for (let i = 5; i < pts.length - 2; i += 5) g.fillStyle(0xc99a55, 1).fillCircle(pts[i].x, pts[i].y, 4);
+    ((this.trail = this.keep(e.add.graphics().setDepth(-1))), (this.color = It(Jshuf([`red`, `blue`, `green`, `purple`, `orange`])[0])));
+    let ring = this.keep(e.add.circle(pts[0].x, pts[0].y, w / 2 + 12, 0x3cb35a, 0.3).setStrokeStyle(6, 0x3cb35a).setDepth(1));
+    JRM || e.tweens.add({ targets: ring, scale: 1.2, alpha: 0.6, duration: 650, yoyo: !0, repeat: -1 });
+    this.pen = this.keep(Jpen(e, pts[0].x, pts[0].y, 34));
+    this.on(`pointerdown`, (p) => {
+      this.drag < 0 && !this.done && r.accepting() && Jdist(p, this.pts[this.i]) < 105 && (this.drag = p.id);
+    });
+    this.on(`pointermove`, (p) => {
+      if (this.drag !== p.id || !p.isDown || this.done || !r.accepting()) return;
+      // only a short look ahead, so the stroke can't be skipped
+      let best = -1,
+        bd = 78 - n * 3;
+      for (let i = this.i; i <= Math.min(this.pts.length - 1, this.i + 12); i += 1) {
+        let d = Jdist(p, this.pts[i]);
+        d <= bd && ((bd = d), (best = i));
+      }
+      if (best <= this.i) return;
+      ((this.i = best), this.pen.setPosition(this.pts[best].x, this.pts[best].y), this.paint(), Jprogress(e));
+      this.i >= this.pts.length - 2 && this.finish();
+    });
+    let up = (p) => {
+      p.id === this.drag && (this.drag = -1);
+    };
+    (this.on(`pointerup`, up), this.on(`pointerupoutside`, up));
+  }
+  paint() {
+    this.trail.clear().fillStyle(this.color, 1);
+    for (let i = 0; i <= this.i; i += 1) this.trail.fillCircle(this.pts[i].x, this.pts[i].y, this.w / 2 - 6);
+  }
+  finish() {
+    ((this.done = !0), (this.i = this.pts.length - 1), this.paint(), Q().sfx.chime());
+    let n = Number(this.trial.trace);
+    if (!n) {
+      this.scene.time.delayedCall(300, () => this.dead || this.hooks.succeed());
+      return;
+    }
+    // tie the numeral to its amount: that many dates pop up beside it
+    for (let i = 0; i < n; i += 1) {
+      let d = this.keep(Jimg(this.scene, `food/date`, 860, 405 + (i - (n - 1) / 2) * 104, 96)),
+        s = d.scaleX;
+      (d.setScale(0), this.scene.tweens.add({ targets: d, scaleX: s, scaleY: s, duration: 260, delay: i * 160, ease: `Back.easeOut` }));
+    }
+    this.scene.time.delayedCall(400 + n * 160, () => this.dead || this.hooks.succeed());
+  }
+  async ghost() {
+    let e = this.scene,
+      hand = this.keep(Jimg(e, `nature/hand_pointer`, 0, 0, 120).setDepth(30).setAlpha(0.9)),
+      a = { p: this.i };
+    await new Promise((res) => {
+      let put = () => {
+        let p = this.pts[Math.round(a.p)];
+        !this.dead && p && hand.setPosition(p.x + 40, p.y + 45);
+      };
+      (put(), e.tweens.add({ targets: a, p: this.pts.length - 1, duration: Math.min(3200, 900 + this.pts.length * 12), ease: `Sine.easeInOut`, onUpdate: put, onComplete: res }), this.offs.push(res));
+    });
+    hand.destroy();
+  }
+  async intro() {
+    this.scene.trialIndex < 2 && (await this.ghost());
+  }
+  async demo() {
+    await this.ghost();
+  }
+  focus() {
+    let p = this.pts[Math.min(this.pts.length - 1, this.i)];
+    return { x: p.x, y: p.y };
+  }
+};
+
+// ---- Music: free play, then "copy the tune" (listening memory) ----
+var JNOTES = [523, 587, 659, 784, 880, 1047];
+var JMusic = class extends JModeBase {
+  bars = [];
+  taps = 0;
+  at = 0;
+  lock = !1;
+  constructor(e, t, n, r) {
+    super(e, t, n, r);
+    let N = t.music.bars,
+      colors = [`red`, `orange`, `yellow`, `green`, `blue`, `purple`],
+      gap = Math.min(150, 800 / N);
+    this.keep(Jpanel(e, 520, 420, N * gap + 60, 500));
+    for (let i = 0; i < N; i += 1) {
+      let x = Jspread(N, i, gap, 520),
+        h = 430 - i * 38,
+        w = gap - 18,
+        g = this.keep(e.add.graphics({ x, y: 420 }));
+      (g.fillStyle(It(colors[i]), 1).fillRoundedRect(-w / 2, -h / 2, w, h, 26),
+        g.lineStyle(7, JINK, 1).strokeRoundedRect(-w / 2, -h / 2, w, h, 26),
+        g.fillStyle(0xffffff, 0.3).fillRoundedRect(-w / 2 + 14, -h / 2 + 18, 14, h - 36, 7),
+        g.fillStyle(0xfff8ee, 1).fillCircle(0, -h / 2 + 34, 10).fillCircle(0, h / 2 - 34, 10),
+        g.lineStyle(4, JINK, 1).strokeCircle(0, -h / 2 + 34, 10).strokeCircle(0, h / 2 - 34, 10));
+      this.bars.push({ x, y: 420, w: gap, h, node: g });
+    }
+    this.on(`pointerdown`, (p) => {
+      if (this.lock || !r.accepting()) return;
+      let i = this.bars.findIndex((b) => Math.abs(p.x - b.x) < b.w / 2 && Math.abs(p.y - 420) < 245);
+      i >= 0 && (this.ring(i), Jprogress(e), this.tapped(i));
+    });
+  }
+  ring(i) {
+    let b = this.bars[i],
+      e = this.scene;
+    Q().sfx.note(JNOTES[i]);
+    (e.tweens.killTweensOf(b.node), b.node.setScale(1), e.tweens.add({ targets: b.node, scaleX: 1.1, scaleY: 1.05, duration: 90, yoyo: !0 }));
+    let s = Jstar(e, b.x, 420 - b.h / 2, 18, 0xffc93c);
+    e.tweens.add({ targets: s, y: s.y - 110, alpha: 0, angle: 120, duration: 650, onComplete: () => s.destroy() });
+  }
+  async tapped(i) {
+    let seq = this.trial.music.seq;
+    if (!seq) {
+      ((this.taps += 1), this.taps % 4 === 0 && e_hop(this.scene), this.taps === 14 && ((this.lock = !0), await this.wait(600), this.dead || this.hooks.succeed()));
+      return;
+    }
+    if (i !== seq[this.at]) {
+      // simply hear the tune again
+      ((this.lock = !0), (this.at = 0), await this.wait(700), this.dead || (await this.tune()));
+      return;
+    }
+    ((this.at += 1), this.at >= seq.length && ((this.lock = !0), await this.wait(500), this.dead || this.hooks.succeed()));
+  }
+  async tune() {
+    this.lock = !0;
+    for (let i of this.trial.music.seq) {
+      if (this.dead) return;
+      (this.ring(i), await this.wait(620));
+    }
+    this.lock = !1;
+  }
+  async intro() {
+    this.trial.music.seq && (await this.wait(500), this.dead || (await this.tune()));
+  }
+  async demo() {
+    this.trial.music.seq ? (this.at = 0, await this.tune()) : this.ring(0);
+  }
+  focus() {
+    let s = this.trial.music.seq,
+      b = this.bars[s ? s[Math.min(this.at, s.length - 1)] : this.taps % this.bars.length];
+    return { x: b.x, y: b.y };
+  }
+};
+function e_hop(e) {
+  e.rig?.hop?.();
+}
+
+// ---- Where is it? same thing in two places: up/down, in/out, near/far ----
+var JPlace = class extends JModeBase {
+  spots = [];
+  constructor(e, t, n, r) {
+    super(e, t, n, r);
+    let { pair, art } = t.place,
+      put = (key, x, y, s, d = 1) => {
+        let node = this.keep(Jimg(e, art, x, y, s).setDepth(d));
+        this.spots.push({ key, x, y, r: Math.max(95, s * 0.62), node });
+      };
+    if (pair === `updown`) {
+      let g = this.keep(e.add.graphics());
+      (g.fillStyle(0xc98a4a, 1).fillRect(330, 420, 26, 230).fillRect(624, 420, 26, 230).fillRoundedRect(280, 390, 420, 40, 14),
+        g.lineStyle(7, JINK, 1).strokeRect(330, 430, 26, 220).strokeRect(624, 430, 26, 220).strokeRoundedRect(280, 390, 420, 40, 14));
+      (put(`up`, 490, 300, 180), put(`down`, 490, 555, 180));
+    } else if (pair === `inout`) {
+      let f = Math.random() < 0.5 ? 1 : -1;
+      (put(`in`, 490 - f * 170, 345, 150, 1), this.keep(Jimg(e, `food/basket`, 490 - f * 170, 470, 300).setDepth(2)), put(`out`, 490 + f * 200, 500, 150, 1));
+      this.spots[0].y = 420;
+      this.spots[0].r = 150;
+    } else {
+      this.keep(Jimg(e, `mascot/jammoul_happy`, 250, 480, 270));
+      (put(`near`, 465, 540, 170), put(`far`, 850, 300, 110));
+    }
+    this.on(`pointerdown`, (p) => {
+      if (!r.accepting()) return;
+      let s = this.spots.map((s) => ({ s, d: Jdist(p, s) })).filter((t) => t.d < t.s.r * 1.2).sort((a, b) => a.d - b.d)[0]?.s;
+      s && !(this.help >= 2 && s.key !== t.target) && (s.key === t.target ? (this.pulse(s.node), r.succeed()) : r.miss(s.key));
+    });
+  }
+  applyHelp(e) {
+    this.help = e;
+    for (let s of this.spots) s.node.setAlpha(e >= 2 && s.key !== this.trial.target ? 0.35 : 1);
+  }
+  focus() {
+    return this.spots.find((s) => s.key === this.trial.target) ?? null;
+  }
+  async demo() {
+    let s = this.focus();
+    s && this.pulse(s.node, 1.3);
+  }
+};
+
+// ---- Dressing: every garment has its real place on the body ----
+// [centre x, centre y, width, depth] in the figure's own pixels
+var JWEAR = {
+  tshirt: [147, 230, 240, 4], trousers: [147, 312, 152, 3], shoes: [146, 392, 168, 4], thobe: [147, 280, 262, 4], daraa: [147, 270, 244, 4],
+  sheila: [147, 116, 232, 5], ghutra: [147, 104, 240, 5], shemagh: [147, 104, 240, 5], agal: [147, 24, 156, 6], taqiyah: [90, 22, 118, 5],
+};
+var JDress = class extends JModeBase {
+  pieces = [];
+  constructor(e, t, n, r) {
+    super(e, t, n, r);
+    let who = { girl: `dressup/girl_base`, boy: `dressup/boy_base` }[t.dress.figure] ?? `mascot/jammoul_idle`,
+      fig = this.keep(Jimg(e, who, 540, 420, 520).setDepth(1)),
+      k = fig.scaleX;
+    t.dress.pieces.forEach((p, i, all) => {
+      let [fx, fy, fw, d] = JWEAR[p.art.split(`/`)[1]],
+        x = 540 + (fx - fig.width / 2) * k,
+        y = 420 + (fy - fig.height / 2) * k,
+        ghost = this.keep(e.add.image(x, y, p.art).setDepth(d - 0.5)),
+        sc = (fw * k) / ghost.width;
+      ghost.setScale(sc).setTintFill(0xffc93c).setAlpha(0.35);
+      JRM || e.tweens.add({ targets: ghost, alpha: 0.6, duration: 750, yoyo: !0, repeat: -1 });
+      let hy = 420 + (i - (all.length - 1) / 2) * 175;
+      this.keep(Jcard(e, 190, hy, 164));
+      let node = this.keep(Jimg(e, p.art, 190, hy, 128).setDepth(5));
+      this.pieces.push({ node, hx: 190, hy, x, y, sc, d, ghost, line: p.line, done: !1 });
+    });
+    this.dragging(this.pieces, 95, (p) => {
+      if (Jdist(p.node, p) > 165) return this.home(p);
+      ((p.done = !0), p.node.setPosition(p.x, p.y).setScale(p.sc).setDepth(p.d), p.ghost.setVisible(!1), Q().sfx.chime(), this.pulse(p.node, 1.06));
+      let said = r.say([p.line]);
+      this.pieces.every((t) => t.done) && said.then(() => this.dead || r.succeed());
+    });
+  }
+  focus() {
+    let p = this.pieces.find((t) => !t.done);
+    return p ? (Math.floor(Date.now() / 1400) % 2 ? { x: p.hx, y: p.hy } : { x: p.x, y: p.y }) : null;
+  }
+  async demo() {
+    let p = this.pieces.find((t) => !t.done);
+    p && (await Rt(this.scene, p.node, { x: p.x, y: p.y }, 700), await this.wait(350), this.dead || p.done || this.home(p));
+  }
+};
+function Jface(e, key, x, y, size) {
+  // feelings are read from the face, so show the head large
+  let c = e.add.container(x, y),
+    t = e.add.image(0, 0, key).setOrigin(0.225, 0.2);
+  return (t.setCrop(0, 0, t.width * 0.47, t.height * 0.405).setScale(size / (t.width * 0.47)), c.add(t), c);
+}
+
+// ---- Trial builders ----
+function Jpick(list, n) {
+  return Jshuf(list).slice(0, n);
+}
+function Jmake(e, t) {
+  let a = e.activity,
+    i = e.trialIndex,
+    pics = Oe.filter((o) => [`animal`, `food`, `thing`].includes(o.category) && o.sheet !== `missing` && ![`naqa`, `baby_goat`].includes(o.key)),
+    s;
+  if (a === `memory`) {
+    let c = Jpick(pics, [2, 3, 3, 4, 4][t - 1]);
+    return X(a, `memory`, [`redir_other_01`], [], `memory`, c.map(st), []);
+  }
+  if (a === `shadow`) {
+    let c = Jpick(pics, [2, 3, 3, 4, 4][t - 1]).map((o) => o.key);
+    s = X(a, `match`, [`do_drag_01`], [], `shadow`, [], []);
+    s.match = { kind: `shadow`, targets: c, pieces: c.map((k) => ({ key: k, accept: k, say: Jsay(k) })) };
+    return s;
+  }
+  if (a === `color-sort`) {
+    let fruit = { red: `apple`, yellow: `banana`, orange: `orange`, purple: `grapes` },
+      cols = Jpick(t <= 1 ? [`red`, `yellow`, `blue`, `green`] : Object.keys({ ...fruit, blue: 1, green: 1 }), t <= 2 ? 2 : 3),
+      pieces = [];
+    for (let c of cols)
+      for (let n = 0; n < (t === 1 || t === 3 ? 1 : 2); n += 1) pieces.push({ key: n === 0 && fruit[c] ? fruit[c] : c, accept: c, say: [`color_${c}`] });
+    s = X(a, `match`, [`do_drag_01`], [], `color-sort`, [], []);
+    s.match = { kind: `sort`, targets: cols, pieces };
+    return s;
+  }
+  if (a === `pattern`) {
+    let pool = i % 2 ? [`apple`, `banana`, `grapes`, `date`, `ball`, `fish`] : [`red`, `blue`, `yellow`, `green`, `purple`],
+      [A, B, C] = Jpick(pool, 3),
+      shape = [[`AB`], [`AB`], [`AB`, `ABB`, `AAB`], [`AAB`, `ABB`, `ABC`], [`ABC`, `AABB`]][t - 1],
+      unit = [...shape[i % shape.length]].map((c) => ({ A, B, C })[c]),
+      len = unit.length === 2 ? (t === 1 ? 3 : 4 + (i % 2)) : unit.length + 1 + Math.floor(Math.random() * unit.length),
+      row = Array.from({ length: len + (unit.length > 2 ? unit.length - 1 : 0) }, (_, k) => unit[k % unit.length]).slice(0, 7),
+      ans = unit[row.length % unit.length],
+      opts = [...new Set(t >= 3 ? [A, B, C] : [A, B])];
+    s = X(a, `pattern`, [`nav_next_01`], Jsay(ans).slice(0, 1), ans, [], []);
+    s.pattern = { unit, row, options: opts };
+    return s;
+  }
+  if (a === `tower`) {
+    s = X(a, `tower`, [`size_big`], [], `tower`, [], []);
+    s.tower = [3, 3, 4, 4, 5][t - 1];
+    return s;
+  }
+  if (a === `trace`) {
+    let set = [
+        [`line_v`, `line_h`, `circle`, `line_v`, `wave`],
+        [`circle`, `line_h`, `square`, `triangle`, `1`],
+        [`1`, `circle`, `2`, `triangle`, `3`],
+        [`1`, `2`, `3`, `4`, `5`],
+        [`3`, `5`, `2`, `4`, `1`],
+      ][t - 1],
+      k = set[i % 5];
+    s = X(a, `trace`, [`hint_drag_01`], Number(k) ? [`num_${k}`] : [`circle`, `square`, `triangle`].includes(k) ? [`shape_${k}`] : [], `trace_${k}`, [], []);
+    s.trace = k;
+    return s;
+  }
+  if (a === `music`) {
+    let bars = t <= 2 ? 5 : 6,
+      free = i % 5 === 0 || (t === 1 && i % 2 === 0),
+      n = Math.min(5, t + 1);
+    s = X(a, `music`, free ? [`do_tap_01`] : [`hint_yourturn_01`], [], free ? `music` : `tune`, [], []);
+    s.music = { bars, seq: free ? null : Array.from({ length: n }, () => Math.floor(Math.random() * bars)) };
+    return s;
+  }
+  // position
+  let pair = t === 1 ? `updown` : [`updown`, `inout`, `nearfar`][i % (t === 2 ? 2 : 3)],
+    side = Math.random() < 0.5 ? 0 : 1,
+    target = { updown: [`up`, `down`], inout: [`in`, `out`], nearfar: [`near`, `far`] }[pair][side],
+    who = pair === `updown` ? `cat` : pair === `inout` ? `ball` : `sheep`;
+  s = X(`position`, `place`, target === `down` ? [`pos_cat_down_01`] : [`pos_${target}`], [`pos_${target}`], target, [], []);
+  s.place = { pair, art: Ae(who) };
+  return s;
+}
+
+// ---- Skill tracking (for the parent corner only) ----
+var JDOM = [
+  [`اللغة والكلام`, [`farm`, `family`, `body`, `actions`, `position`], `سمّوا مع بعض خمس أشياء في الغرفة، ببطء.`],
+  [`العدّ والأحجام`, [`count`, `give`, `more-less`, `sizes`, `tower`], `عدّوا التمر على السفرة لين ثلاث.`],
+  [`التفكير والذاكرة`, [`memory`, `pattern`, `shadow`, `peek`, `puzzle`], `خبّوا لعبة تحت كوب من ثلاثة، ودوّروها سوا.`],
+  [`الألوان والأشكال`, [`colors`, `color-sort`, `shapes`], `رتّبوا الجوارب أو المكعبات حسب اللون.`],
+  [`اليد والكتابة`, [`trace`, `road`, `paint`, `bubbles`], `ارسموا خطوط ودوائر بالإصبع على الرمل أو الدقيق.`],
+  [`المشاعر والحياة`, [`feelings`, `dress`, `feed`, `safety`, `daynight`], `خلّوه يلبس قطعة لحاله، واسألوه: مبسوط ولا زعلان؟`],
+  [`السمع والإيقاع`, [`music`], `صفّقوا إيقاع بسيط وخلّوه يعيده.`],
+];
+function Jskill(activity, kind) {
+  let s = (Q().save.skills ??= {}),
+    r = (s[activity] ??= { n: 0, ind: 0, last: 0 });
+  ((r.n += 1), kind === `independent` && (r.ind += 1), (r.last = Date.now()));
+}
+function JskillPanel() {
+  let box = $(`div`, `block`),
+    q = Q(),
+    sk = q.save.skills ?? {},
+    low = null;
+  box.append($(`h2`, ``, `المهارات`));
+  for (let [name, acts, tip] of JDOM) {
+    let n = 0,
+      ind = 0;
+    for (let a of acts) ((n += sk[a]?.n ?? 0), (ind += sk[a]?.ind ?? 0));
+    let row = $(`div`, `skill`),
+      bar = $(`span`, `bar`),
+      fill = $(`i`);
+    ((fill.style.width = `${n ? Math.round((ind / n) * 100) : 0}%`), bar.append(fill));
+    row.append($(`b`, ``, name), bar, $(`span`, ``, n ? `لحاله ${ind} من ${n}` : `ما بدأ`));
+    row.append($(`small`, ``, acts.map((a) => `${mt[a]} (مستوى ${q.settings.levels[a] ?? 1})`).join(` · `)));
+    box.append(row);
+    (!low || n < low.n) && (low = { n, name, tip });
+  }
+  box.append($(`p`, `follow`, `أقل مهارة تدرّب عليها: ${low.name}. بعيد عن الشاشة: ${low.tip}`));
+  return box;
+}
+
+// ---- Activity picker: big picture tiles, no reading needed ----
+var JICON = {
+  farm: `farm/cow`, family: `family/mama`, body: `mascot/jammoul_idle`, feed: `food/date`, actions: `farm/horse`, shadow: null,
+  colors: `things/balloon`, "color-sort": null, pattern: null, shapes: null, paint: `coloring`, trace: null,
+  count: `food/date_bunch`, give: `food/basket`, "more-less": null, sizes: null, tower: null,
+  bubbles: null, music: null, memory: null, puzzle: null, peek: `nature/tent`, road: `nature/palm_tree`, position: null,
+  feelings: `mascot/jammoul_happy`, dress: `clothes/thobe`, safety: null, daynight: null,
+};
+function Jicon(e, a, S) {
+  // draws the picture for an activity around 0,0 in a box of size S
+  let c = e.add.container(0, 0),
+    u = S / 100,
+    im = (k, x, y, s) => {
+      let t = Jimg(e, k, x * u, y * u, s * u);
+      return (c.add(t), t);
+    },
+    bead = (k, x, y, r) => c.add(Jbead(e, x * u, y * u, r * u, k)),
+    g = () => {
+      let t = e.add.graphics();
+      return (c.add(t), t);
+    },
+    box = (t, color, x, y, w, h, r = 6) => t.fillStyle(color, 1).fillRoundedRect((x - w / 2) * u, (y - h / 2) * u, w * u, h * u, r * u).lineStyle(5, JINK, 1).strokeRoundedRect((x - w / 2) * u, (y - h / 2) * u, w * u, h * u, r * u);
+  switch (a) {
+    case `shadow`:
+      (im(`farm/duck`, -22, 0, 52).setTintFill(0x5b4636).setAlpha(0.75), im(`farm/duck`, 24, 0, 52));
+      break;
+    case `color-sort`:
+      (box(g(), 0xe63946, -24, 20, 42, 36), box(g(), 0xffd60a, 24, 20, 42, 36), im(`food/apple_red`, -24, -20, 32), im(`food/banana`, 24, -20, 32));
+      break;
+    case `pattern`:
+      (bead(`red`, 36, 0, 15), bead(`blue`, 0, 0, 15), bead(`red`, -36, 0, 15));
+      break;
+    case `shapes`:
+      for (let [k, x, y] of [[`circle`, 0, -24], [`square`, -26, 24], [`triangle`, 26, 24]]) im(`nature/${k}`, x, y, 42);
+      break;
+    case `paint`: {
+      let t = g();
+      (t.fillStyle(0xc98a4a, 1).fillEllipse(0, 0, 92 * u, 72 * u).lineStyle(6, JINK, 1).strokeEllipse(0, 0, 92 * u, 72 * u));
+      [[`red`, -24, -10], [`yellow`, 0, -20], [`blue`, 24, -10], [`green`, -14, 14]].forEach(([k, x, y]) => bead(k, x, y, 9));
+      break;
+    }
+    case `trace`: {
+      let t = g();
+      for (let p of new l.default.Curves.Spline([[24, -34], [16, -16], [-4, -14], [-20, -34], [-14, 4], [-8, 38]].map(([x, y]) => new l.default.Math.Vector2(x * u, y * u))).getSpacedPoints(60)) t.fillStyle(0x1d7ad6, 1).fillCircle(p.x, p.y, 7 * u);
+      im(`nature/hand_pointer`, 14, 30, 44);
+      break;
+    }
+    case `more-less`:
+      (im(`food/apple_red`, -30, 0, 34), im(`food/apple_red`, 20, -18, 34), im(`food/apple_red`, 38, 14, 34), im(`food/apple_red`, 8, 18, 34));
+      break;
+    case `sizes`:
+      (im(`farm/camel`, -16, -2, 66), im(`farm/camel`, 34, 20, 30));
+      break;
+    case `tower`: {
+      let t = g();
+      [[0xe63946, 80, 30], [0xffd60a, 58, 8], [0x2fa84f, 36, -14]].forEach(([k, w, y]) => box(t, k, 0, y, w, 20, 10));
+      break;
+    }
+    case `bubbles`:
+      (im(`nature/bubble`, -20, 12, 56), im(`nature/bubble`, 24, -16, 44), im(`nature/bubble`, 26, 28, 28));
+      break;
+    case `music`: {
+      let t = g();
+      [`red`, `orange`, `yellow`, `green`, `blue`].forEach((k, i) => box(t, It(k), -36 + i * 18, 0, 15, 82 - i * 10, 5));
+      break;
+    }
+    case `memory`: {
+      let t = g();
+      (box(t, 0xfff8ee, -22, 0, 38, 54), box(t, 0xfff8ee, 22, 0, 38, 54), im(`farm/cat`, -22, 0, 32), im(`farm/cat`, 22, 0, 32));
+      break;
+    }
+    case `puzzle`: {
+      im(`farm/sheep`, 0, 0, 80);
+      let t = g();
+      (t.lineStyle(5, JINK, 1).strokeRoundedRect(-42 * u, -42 * u, 84 * u, 84 * u, 6 * u).lineBetween(0, -42 * u, 0, 42 * u).lineBetween(-42 * u, 0, 42 * u, 0));
+      break;
+    }
+    case `position`: {
+      let t = g();
+      (box(t, 0xc98a4a, 0, 6, 80, 10, 4), box(t, 0xc98a4a, -32, 26, 6, 34, 2), box(t, 0xc98a4a, 32, 26, 6, 34, 2), im(`farm/cat`, 0, -22, 46));
+      break;
+    }
+    case `road`:
+      (im(`nature/palm_tree`, -26, -8, 52), im(`mascot/jammoul_idle`, 24, 14, 52));
+      break;
+    case `feed`:
+      (im(`mascot/jammoul_eat`, -10, 0, 74), im(`food/date`, 34, 10, 30));
+      break;
+    case `daynight`:
+      (im(`nature/sun`, -20, -10, 56), im(`nature/moon`, 24, 14, 48));
+      break;
+    case `safety`:
+      c.add(Jstop(e, 0, 0, 40 * u));
+      break;
+    default:
+      im(JICON[a] ?? `nature/sparkle`, 0, 0, 84);
+  }
+  return c;
+}
+function Jstop(e, x, y, r) {
+  // red octagon with an open hand: a "stop" a non-reader understands
+  let c = e.add.container(x, y),
+    pts = [];
+  for (let i = 0; i < 8; i += 1) pts.push({ x: Math.cos(Math.PI / 8 + (i * Math.PI) / 4) * r, y: Math.sin(Math.PI / 8 + (i * Math.PI) / 4) * r });
+  let g = e.add.graphics();
+  (g.fillStyle(0xe63946, 1).fillPoints(pts, !0), g.lineStyle(Math.max(4, r * 0.09), JINK, 1).strokePoints(pts, !0, !0));
+  let u = r / 40;
+  g.fillStyle(0xfff8ee, 1).fillRoundedRect(-13 * u, -4 * u, 26 * u, 26 * u, 9 * u);
+  for (let i = 0; i < 4; i += 1) g.fillRoundedRect((-13 + i * 6.8) * u, (-22 + [4, 0, 1, 5][i]) * u, 5.6 * u, 24 * u, 2.8 * u);
+  g.fillRoundedRect(-21 * u, 2 * u, 14 * u, 6.5 * u, 3.2 * u);
+  return (c.add(g), c);
+}
+function Jact(e, node, act, x, keep) {
+  // each action moves in its own way, so the question can be answered by looking
+  let tw = (o) => e.tweens.add({ targets: node, yoyo: !0, repeat: -1, ease: `Sine.easeInOut`, ...o });
+  if (act === `jump`) tw({ y: 310, duration: 380, ease: `Quad.easeOut` });
+  else if (act === `run`) (node.setAngle(-8), tw({ x: { from: x - 50, to: x + 50 }, duration: 260 }), tw({ y: 385, duration: 90 }));
+  else if (act === `walk`) (tw({ x: { from: x - 40, to: x + 40 }, duration: 1300 }), tw({ angle: { from: -4, to: 4 }, duration: 320 }));
+  else if (act === `sit`) (node.setAngle(-22), (node.y = 430), tw({ scaleY: 0.95, duration: 900 }));
+  else if (act === `sleep`) {
+    (node.setAngle(82), tw({ scaleX: 1.05, scaleY: 1.05, duration: 1400 }));
+    for (let i = 0; i < 3; i += 1) {
+      let z = e.add.text(x + 40, 330, `Z`, { fontFamily: `Tahoma, sans-serif`, fontSize: `${30 + i * 8}px`, fontStyle: `900`, color: `#3b2a20` }).setAlpha(0).setDepth(6);
+      (keep(z), e.tweens.add({ targets: z, x: x + 80 + i * 10, y: 250, alpha: { from: 1, to: 0 }, duration: 1800, delay: i * 600, repeat: -1 }));
+    }
+  } else {
+    let d = Jimg(e, `food/date`, x - 78, 440, 58).setDepth(6);
+    (keep(d), tw({ angle: { from: 0, to: -12 }, duration: 380 }), e.tweens.add({ targets: d, scaleX: 0, scaleY: 0, duration: 1500, repeat: -1, repeatDelay: 300 }));
+  }
+}
+function Jtent(e, z) {
+  let t0 = 0;
+  (z.on(`pointerdown`, (p) => ((t0 = Date.now()), Jripple(e, p.x, p.y))),
+    z.on(`pointerup`, () => {
+      t0 && Date.now() - t0 < 1200 && Q().settings.places.home !== !1 && e.scene.start(`menu`, { place: `home` });
+      t0 = 0;
+    }));
+  return z;
+}
+var Jmenu = class extends l.default.Scene {
+  constructor() {
+    super(`menu`);
+  }
+  init(e) {
+    ((this.placeId = e.place ?? `farm`), (this.gone = !1));
+  }
+  create() {
+    (fr(`menu`), pr(!0), Jbg(this, `day`, !0));
+    let q = Q(),
+      place = Te.find((t) => t.id === this.placeId) ?? Te[0],
+      acts = place.activities,
+      n = acts.length,
+      cols = n <= 4 ? n : Math.ceil(n / 2),
+      S = cols >= 4 ? 232 : 260,
+      sk = q.save.skills ?? {},
+      fresh = [...acts].sort((a, b) => (sk[a]?.n ?? 0) - (sk[b]?.n ?? 0))[0];
+    ((q.save.visits[place.id] = (q.save.visits[place.id] ?? 0) + 1), q.session.places.includes(place.id) || q.session.places.push(place.id), ln(q.save));
+    acts.forEach((a, i) => {
+      let row = Math.floor(i / cols),
+        inRow = Math.min(cols, n - row * cols),
+        // first tile on the right, the way Arabic reads
+        x = 640 - ((i % cols) - (inRow - 1) / 2) * (S + 28),
+        y = n > cols ? 285 + row * (S + 26) : 420,
+        c = this.add.container(x, y);
+      (c.add([Jcard(this, 0, 0, S), Jicon(this, a, S * 0.8)]), c.setSize(S, S).setInteractive({ useHandCursor: !0 }), c.setData(`activity`, a));
+      (c.setScale(0), this.tweens.add({ targets: c, scale: 1, duration: 300, delay: i * 50, ease: `Back.easeOut` }));
+      if (a === fresh && this.textures.exists(`nature/sparkle`)) {
+        let sp = Jimg(this, `nature/sparkle`, S / 2 - 14, -S / 2 + 14, 62);
+        (c.add(sp), JRM || this.tweens.add({ targets: sp, angle: 40, duration: 700, yoyo: !0, repeat: -1 }));
+      }
+      c.on(`pointerup`, (p) => {
+        // ignore the finger that is still lifting from the map
+        if (this.gone || p.downTime < this.born) return;
+        ((this.gone = !0), Jripple(this, p.x, p.y), q.sfx.chime());
+        this.tweens.add({ targets: c, scale: 1.12, duration: 130, yoyo: !0, onComplete: () => this.scene.start(`play`, { activity: a, level: q.settings.levels[a] ?? 1 }) });
+      });
+    });
+    this.born = performance.now();
+    (Jbutton(this, 92, 92, 66, `nature/tent`, null, () => this.gone || this.scene.start(`map`)), yr(this), q.audio.play(place.nav));
+  }
+  update() {
+    let e = xn(Date.now());
+    e && e !== `activity-complete` && this.scene.start(`calm`);
+  }
+};
+
 var ir = 0xbde8ff,
   ar = 3877408,
   or = class extends l.default.Scene {
@@ -6672,7 +7619,7 @@ var ir = 0xbde8ff,
       for (let t of Te) {
         let r = e.art.layout.spots[t.spot];
         if (!r) continue;
-        let i = e.settings.places[t.id] !== !1;
+        let i = e.settings.places[t.id] !== !1 && t.id !== `home`;
         if (n.some((e) => e.id === t.id)) {
           let g = this.add.circle(r.x, r.y, r.r + 16, 0xffc93c, 0.3).setStrokeStyle(6, 0xffffff, 0.9),
             k = n.findIndex((e) => e.id === t.id);
@@ -6692,15 +7639,13 @@ var ir = 0xbde8ff,
         i &&
           (a.setInteractive({ useHandCursor: !0 }),
           a.on(`pointerdown`, (p) => {
-            (Jripple(this, p.x, p.y), e.audio.play(t.nav));
-            let n = En(t.id);
-            this.scene.start(`play`, n);
+            (Jripple(this, p.x, p.y), this.scene.start(`menu`, { place: t.id }));
           }));
       }
       let r = e.art.layout.spots.spot_home;
       r &&
         vr(
-          this.add.zone(r.x, r.y, 200, 200).setInteractive(),
+          Jtent(this, this.add.zone(r.x, r.y, 200, 200).setInteractive()),
           3e3,
           () => {
             Rn(`map`);
@@ -6757,6 +7702,7 @@ var ir = 0xbde8ff,
     }
     init(e) {
       ((this.runId = (this.runId ?? 0) + 1),
+        (this.offset = null),
         (this.trialIndex = 0),
         (this.trial = null),
         (this.mode = null),
@@ -6780,7 +7726,7 @@ var ir = 0xbde8ff,
         (fr(`play`),
         (document.documentElement.dataset.activity = this.activity),
         pr(!0),
-        Jbg(this, `day`, [`paint`, `puzzle`, `shapes`].includes(this.activity)),
+        Jbg(this, `day`, [`paint`, `puzzle`, `shapes`, `memory`, `shadow`, `color-sort`, `pattern`, `tower`, `trace`, `music`].includes(this.activity)),
         (this.rig = L(this, 1100, 540, 300)),
         this.textures.exists(`nature/hand_pointer`) &&
           (this.hand = this.add
@@ -6806,7 +7752,7 @@ var ir = 0xbde8ff,
       }
       ((this.startedAt = this.time.now),
         this.input.on(`pointerdown`, (p) => {
-          (this.activity !== `paint` && Jripple(this, p.x, p.y), ![`paint`, `bubbles`, `colors`].includes(this.activity) && Tn(Date.now())) &&
+          (this.activity !== `paint` && Jripple(this, p.x, p.y), ![`paint`, `bubbles`, `colors`, `music`, `trace`].includes(this.activity) && Tn(Date.now())) &&
             ((this.freezeUntil = Date.now() + 1500),
             (this.accepting = !1),
             Q().audio.play(`hint_slow_01`),
@@ -6838,7 +7784,7 @@ var ir = 0xbde8ff,
         this.hint.level !== r && this.speakHelp(),
         this.hint.closed === `stall` && i !== `stall` && this.stall(),
         this.placeHand(),
-        !Q().shot && this.time.now - this.startedAt > (this.activity === `paint` ? 3e5 : 12e4) && this.complete());
+        !Q().shot && this.time.now - this.startedAt > ([`paint`, `trace`, `music`, `memory`].includes(this.activity) ? 3e5 : 18e4) && this.complete());
     }
     async nextTrial() {
       if (!this.alive) return;
@@ -6857,11 +7803,13 @@ var ir = 0xbde8ff,
         level: this.level,
         reduceChoices: e.session.reduceNext,
         trialIndex: this.trialIndex,
+        offset: (this.offset ??= Math.floor(Math.random() * 840)),
         rng: () => Math.random(),
         knownKeys: t,
       })),
         (e.session.reduceNext = !1));
-      let n = e.save.items[this.trial.target] ?? null;
+      let n = e.save.items[this.trial.target] ?? null,
+        tr0 = this.trial;
       ((this.hint = Y(J(n))),
         (this.demoPlayed = !1),
         (this.mode = yt(this, this.trial, this.level, {
@@ -6880,8 +7828,8 @@ var ir = 0xbde8ff,
         this.mode.applyHelp(this.hint.level),
         (this.accepting = !0),
         this.mode.intro && (await this.mode.intro()),
-        this.alive && this.runId === run0 && (await e.audio.playFirst(this.trial.prompts)),
-        this.alive && this.runId === run0 && (this.hintOn = !e.shot));
+        this.alive && this.runId === run0 && this.trial === tr0 && !this.busy && (await e.audio.playFirst(this.trial.prompts)),
+        this.alive && this.runId === run0 && this.trial === tr0 && !this.busy && (this.hintOn = !e.shot));
     }
     async win() {
       if (this.busy || !this.alive || !this.trial) return;
@@ -6891,7 +7839,7 @@ var ir = 0xbde8ff,
         (this.hintOn = !1),
         (this.hint = le(this.hint)));
       let e = this.hint.successKind ?? `prompted`;
-      (Cn(this.trial.target, e, this.hint.level), this.outcomes.push(e));
+      (Jskill(this.activity, e), Cn(this.trial.target, e, this.hint.level), this.outcomes.push(e));
       let t = Q();
       (t.sfx.flourish(),
         t.sfx.animal(je(this.trial.target)?.sound),
@@ -6913,7 +7861,9 @@ var ir = 0xbde8ff,
           ((this.trialIndex += 1), (this.busy = !1), this.alive && (await this.nextTrial())));
     }
     async miss(e) {
-      if (!this.trial || !this.alive) return;
+      if (!this.trial || !this.alive || this.busy) return;
+      let tr0 = this.trial,
+        ms0 = (this.missId = (this.missId ?? 0) + 1);
       let t = mr(),
         n = this.hint.level;
       ((this.hint = ce(this.hint, t)),
@@ -6926,7 +7876,7 @@ var ir = 0xbde8ff,
         ...(r ? W(`this`, r.key) : []),
         ...this.trial.prompts,
       ]),
-        this.hint.level !== n && (await this.speakHelp()));
+        this.alive && this.trial === tr0 && this.missId === ms0 && !this.busy && this.hint.level !== n && (await this.speakHelp()));
     }
     async speakHelp() {
       if (!this.trial || !this.mode) return;
@@ -6940,14 +7890,15 @@ var ir = 0xbde8ff,
           !this.demoPlayed &&
           ((this.demoPlayed = !0),
           await Q().audio.play(`hint_together_01`),
-          await this.mode.demo(),
-          await Q().audio.play(`hint_yourturn_01`)));
+          this.alive && !this.busy && (await this.mode?.demo()),
+          this.alive && !this.busy && (await Q().audio.play(`hint_yourturn_01`))));
     }
     async stall() {
       if (!this.alive) return;
       ((this.hintOn = !1),
         (this.accepting = !1),
         wn(),
+        Jskill(this.activity, `stall`),
         Cn(this.trial?.target ?? `stall`, `stall`, 4),
         this.outcomes.push(`stall`));
       let e = ue(this.activityStalls),
@@ -7060,8 +8011,7 @@ function hr(e) {
   return t[Math.floor(Math.random() * t.length)] ?? `praise_01`;
 }
 function gr(e) {
-  let t = [`praise_big_01`, `praise_big_02`].filter((t) => t !== e);
-  return t[Math.floor(Math.random() * t.length)] ?? `praise_big_01`;
+  return e !== `praise_big_01` && Math.random() < 0.3 ? `praise_big_01` : hr(e);
 }
 function _r(e) {
   let t = [0xe63946, 1932530, 0xffc93c, 2864755, 0xff8c2b, 9329625, 0xff7eb6];
@@ -7112,7 +8062,14 @@ function yr(e) {
 }
 var br = new URLSearchParams(location.search).get(`shot`) === `1`;
 async function xr(e) {
-  await bn(await w(), br, e);
+  try {
+    await bn(await w(), br, e);
+  } catch (t) {
+    let n = Number(sessionStorage.getItem(`jamool-retry`) ?? 0);
+    n < 3 && (sessionStorage.setItem(`jamool-retry`, String(n + 1)), setTimeout(() => location.reload(), 1500 * (n + 1)));
+    throw t;
+  }
+  sessionStorage.removeItem(`jamool-retry`);
   let t = new l.default.Game({
       type: l.default.AUTO,
       parent: `game`,
@@ -7123,7 +8080,7 @@ async function xr(e) {
         mode: l.default.Scale.FIT,
         autoCenter: l.default.Scale.CENTER_BOTH,
       },
-      scene: [or, sr, cr, lr, ur, dr],
+      scene: [or, sr, cr, lr, ur, dr, Jmenu],
       input: { activePointers: 3 },
     }),
     n = document.getElementById(`splash`);
