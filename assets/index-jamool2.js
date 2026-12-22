@@ -1094,22 +1094,17 @@ var S = class {
   C = `http://www.w3.org/2000/svg`;
 async function w() {
   let e = await fetch(`./art/index.json`).then((e) => e.json()),
-    t = [];
-  for (let n of e.sheets) {
-    let e = await fetch(`./art/${n}`).then((e) => e.text()),
-      r = n.replace(/\.svg$/, ``);
-    t.push(...(await T(e, r)));
-  }
-  let n = await fetch(`./art/${e.map}`).then((e) => e.text()),
+    t = [],
+    get = (n) => fetch(`./art/${n}`).then((r) => { if (!r.ok) throw Error(n); return r.text(); }),
+    [sheets, pages, mapText] = await Promise.all([Promise.all(e.sheets.map(get)), Promise.all(e.coloring.map(get)), get(e.map)]);
+  for (let [i, n] of e.sheets.entries()) t.push(...(await T(sheets[i], n.replace(/\.svg$/, ``))));
+  let n = mapText,
     r = O(n, 1920, 1080),
     i = await A(n, 0, 0, r.w, r.h),
     a = await k(n, `spot_home`);
   a && t.push({ key: `nature/tent`, canvas: a, parts: [] });
   let o = new Map();
-  for (let t of e.coloring) {
-    let e = await fetch(`./art/${t}`).then((e) => e.text());
-    o.set(t, await D(e));
-  }
+  e.coloring.forEach((t, i) => o.set(t, () => D(pages[i])));
   return { sprites: t, map: i, coloring: o, layout: e.layout };
 }
 async function T(e, t) {
@@ -1155,12 +1150,17 @@ async function E(e) {
   (i && n.querySelector(`use`) && t.appendChild(i.cloneNode(!0)),
     t.appendChild(n));
   let a = j(t),
-    o = await N(t, 512, 512);
-  return { id: e.id, canvas: o, cx: a.cx, cy: a.cy };
+    o = await N(t, 512, 512, !0);
+  return { id: e.id, canvas: o.canvas, trim: o.trim, cx: a.cx, cy: a.cy };
+}
+function Jsized(e, t, Z) {
+  let a = new DOMParser().parseFromString(e, `image/svg+xml`).documentElement;
+  return (a.setAttribute(`viewBox`, `0 0 ${t.w} ${t.h}`), a.setAttribute(`width`, String(Z)), a.setAttribute(`height`, String(Z)), a);
 }
 async function D(e) {
   let t = O(e, 1024, 1024),
-    n = await A(e, 0, 0, t.w, t.h),
+    Z = 512,
+    n = await N(Jsized(e, t, Z), Z, Z),
     r = new DOMParser().parseFromString(e, `image/svg+xml`),
     i = [];
   for (let e of Array.from(r.documentElement.querySelectorAll(`[id]`))) {
@@ -1168,14 +1168,14 @@ async function D(e) {
     if (!n.startsWith(`region_`) || !(e instanceof Element)) continue;
     let r = document.createElementNS(C, `svg`);
     (r.setAttribute(`xmlns`, C),
-      r.setAttribute(`width`, String(t.w)),
-      r.setAttribute(`height`, String(t.h)),
+      r.setAttribute(`width`, String(Z)),
+      r.setAttribute(`height`, String(Z)),
       r.setAttribute(`viewBox`, `0 0 ${t.w} ${t.h}`));
     let a = e.cloneNode(!0);
     (a.setAttribute(`fill`, `#ffffff`),
       a.setAttribute(`stroke`, `none`),
       r.appendChild(a),
-      i.push({ id: n, canvas: await N(r, t.w, t.h) }));
+      i.push({ id: n, canvas: await N(r, Z, Z) }));
   }
   return { outline: n, regions: i };
 }
@@ -1271,10 +1271,32 @@ function M(e) {
     (d.width = l),
     (d.height = u),
     d.getContext(`2d`)?.drawImage(e, a, o, l, u, 0, 0, l, u),
+    Jfree(e),
     d
   );
 }
-function N(e, t, n) {
+var Jscratch = null;
+function Jcut(img, w, h) {
+  let S = (Jscratch ??= document.createElement(`canvas`));
+  (S.width !== w || S.height !== h) && ((S.width = w), (S.height = h));
+  let g = S.getContext(`2d`, { willReadFrequently: !0 });
+  if (!g) throw Error(`canvas`);
+  (g.clearRect(0, 0, w, h), g.drawImage(img, 0, 0, w, h));
+  let px = new Uint32Array(g.getImageData(0, 0, w, h).data.buffer),
+    x0 = w, y0 = h, x1 = -1, y1 = -1;
+  for (let y = 0, i = 0; y < h; y += 1)
+    for (let x = 0; x < w; x += 1, i += 1)
+      px[i] >>> 24 && (x < x0 && (x0 = x), x > x1 && (x1 = x), y < y0 && (y0 = y), (y1 = y));
+  x1 < 0 && (x0 = y0 = x1 = y1 = 0);
+  ((x0 = Math.max(0, x0 - 2)), (y0 = Math.max(0, y0 - 2)), (x1 = Math.min(w - 1, x1 + 2)), (y1 = Math.min(h - 1, y1 + 2)));
+  let c = document.createElement(`canvas`);
+  ((c.width = x1 - x0 + 1), (c.height = y1 - y0 + 1), c.getContext(`2d`).drawImage(S, x0, y0, c.width, c.height, 0, 0, c.width, c.height));
+  return { canvas: c, trim: [w, h, x0, y0, c.width, c.height] };
+}
+function Jfree(c) {
+  c && (c.width = c.height = 0);
+}
+function N(e, t, n, cut) {
   let r = new XMLSerializer().serializeToString(e),
     i = URL.createObjectURL(
       new Blob([r], { type: `image/svg+xml;charset=utf-8` }),
@@ -1282,6 +1304,11 @@ function N(e, t, n) {
   return new Promise((e, r) => {
     let a = new Image();
     ((a.onload = () => {
+      if (cut) {
+        URL.revokeObjectURL(i);
+        try { e(Jcut(a, t, n)); } catch (x) { r(x); }
+        return;
+      }
       let o = document.createElement(`canvas`);
       ((o.width = t), (o.height = n));
       let s = o.getContext(`2d`);
@@ -3879,7 +3906,7 @@ var bt = class {
     constructor(e, t, n) {
       ((this.scene = e), (this.trial = t), (this.hooks = n));
       let r = t.paint?.page ?? `coloring_apple.svg`,
-        i = n.coloring.get(r),
+        page = n.coloring.get(r),
         a = t.paint?.pots ?? [`red`];
       this.pot = t.paint?.named ?? a[0] ?? `red`;
       let P = Ct.PX,
@@ -3903,7 +3930,8 @@ var bt = class {
         (this.sctx = this.scratch.getContext(`2d`)));
       let layer = e.add.image(P, Y0, this.texKey).setDisplaySize(S0, S0);
       this.nodes.push(layer);
-      if (i) {
+      this.ready = page ? page().then((i) => {
+        if (this.gone) return (Jfree(i.outline), i.regions.forEach((t) => Jfree(t.canvas)));
         // clip masks: each region, plus the background around the drawing
         let bg = document.createElement(`canvas`);
         ((bg.width = R0), (bg.height = R0));
@@ -3919,7 +3947,7 @@ var bt = class {
         this.clips.reverse();
         this.clips.push({ id: `bg`, canvas: bg, data: null });
         // ink-only outline (white turned transparent) drawn over the paint
-        let k = `${r}-inkonly`;
+        let k = `${this.texKey}-ink`;
         if (!e.textures.exists(k)) {
           let t = i.outline,
             n = document.createElement(`canvas`);
@@ -3935,8 +3963,10 @@ var bt = class {
           }
           (a.putImageData(o, 0, 0), e.textures.addCanvas(k, n));
         }
+        this.inkKey = k;
         this.nodes.push(e.add.image(P, Y0, k).setDisplaySize(S0, S0).setDepth(2));
-      }
+        (Jfree(i.outline), i.regions.forEach((t) => Jfree(t.canvas)));
+      }).catch((x) => console.warn(`page`, x)) : Promise.resolve();
       // palette: two columns of paint pots on a wooden tray
       let cols = 2,
         rows = Math.ceil(a.length / cols),
@@ -3991,6 +4021,8 @@ var bt = class {
         this.done.setScale(1);
         return;
       }
+      await this.ready;
+      if (this.gone) return;
       // paint a little swirl for the child to see how it works
       let e = Ct.PX,
         t = Ct.PY + 20;
@@ -4008,7 +4040,9 @@ var bt = class {
     destroy() {
       this.off?.();
       for (let e of this.nodes) e.destroy();
-      this.texKey && this.scene.textures.exists(this.texKey) && this.scene.textures.remove(this.texKey);
+      this.gone = !0;
+      for (let k of [this.texKey, this.inkKey]) k && this.scene.textures.exists(k) && this.scene.textures.remove(k);
+      (this.clips.forEach((t) => Jfree(t.canvas)), (this.clips = []), (this.clip = null), Jfree(this.scratch), (this.ctx = null));
     }
     markPot() {
       for (let e of this.pots) {
@@ -7491,7 +7525,7 @@ var ir = 0xbde8ff,
         this.textures.exists(t.key) || this.textures.addCanvas(t.key, t.canvas);
         for (let e of t.parts) {
           let n = `${t.key}#${e.id}`;
-          this.textures.exists(n) || this.textures.addCanvas(n, e.canvas);
+          this.textures.exists(n) || this.textures.addCanvas(n, e.canvas).get().setTrim(...e.trim);
         }
       }
       this.textures.exists(`map`) || this.textures.addCanvas(`map`, e.art.map);
